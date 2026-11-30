@@ -239,10 +239,10 @@ figcaption { font-size:.85rem; color:var(--ink-3); margin-top:10px; }
 
 /* ===== LinkedIn ===== */
 .li { background:var(--paper-2); }
-.li-grid { display:grid; grid-template-columns:1.3fr 1fr 1fr; align-items:start; gap:clamp(20px, 2.6vw, 36px); }
+.li-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:start; gap:clamp(20px, 2.6vw, 36px); }
 .li-card { display:block; transition:transform .4s var(--ease); }
 a.li-card:hover { transform:translateY(-4px); }
-.li-card img { width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:14px; }
+.li-card img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-bottom:14px; }
 .li-card img.li-top { object-position:50% 0; }
 .li-card h3 { font-family:var(--serif); font-weight:480; font-size:1.3rem; line-height:1.2; margin-bottom:4px; }
 .li-card p { color:var(--ink-2); font-size:.98rem; }
