@@ -14,6 +14,7 @@ function ig(path){
          '/embed/" height="620" frameborder="0" scrolling="no" loading="lazy" title="Instagram"></iframe>';
 }
 var LI_ACTIVITY = 'https://www.linkedin.com/in/jorge-petit-laurent/recent-activity/all/';
+var LI_CEREMONY = 'https://www.linkedin.com/posts/jorge-petit-laurent_la-semana-pasada-fue-mi-ceremonia-de-titulaci%C3%B3n-ugcPost-7536070027549155328-RMMv';
 
 var CARD_DATA = {
 
@@ -73,13 +74,14 @@ var CARD_DATA = {
   },
 
   defense: {
-    es: { tag:'Agosto de 2026 · Universidad Adolfo Ibáñez', title:'Titulación: tres títulos, una tesis',
-      body:'En agosto de 2026 defendí mi tesis para los títulos de Ingeniería Civil en Energía, Ingeniería Civil Industrial y Magíster en Ciencia de Datos, todos con la nota máxima, 7,0. Las notas finales de las carreras fueron 6,40 en Ingeniería en Energía y 6,51 en el magíster. Estudié con la Beca de Excelencia Académica (2021–2026) y la Beca de Honor Académico (2022–2025).',
-      links:[{label:'Mi publicación en LinkedIn', url:LI_ACTIVITY}] },
-    en: { tag:'August 2026 · Universidad Adolfo Ibáñez', title:'Graduation: three degrees, one thesis',
-      body:'In August 2026 I defended my thesis for the degrees of Civil Engineering in Energy, Civil Industrial Engineering and MSc in Data Science, all with the maximum grade, 7.0. Final grades were 6.40 in Energy Engineering and 6.51 in the MSc. I studied on the Academic Excellence Scholarship (2021–2026) and the Academic Honor Scholarship (2022–2025).',
-      links:[{label:'My LinkedIn post', url:LI_ACTIVITY}] },
-    photos:['/assets/images/defense-family.webp','/assets/images/graduation-photo.webp']
+    es: { tag:'Ago–Dic 2026 · Universidad Adolfo Ibáñez', title:'Titulación: tres títulos, una tesis y Premio Adolfo Ibáñez Boggiano',
+      body:'En agosto de 2026 defendí mi tesis para los títulos de Ingeniería Civil en Energía, Ingeniería Civil Industrial y Magíster en Ciencia de Datos, todos con la nota máxima, 7,0. Las notas finales de las carreras fueron 6,40 en Ingeniería en Energía y 6,51 en el magíster. Estudié con la Beca de Excelencia Académica (2021–2026) y la Beca de Honor Académico (2022–2025).\n\nEn la ceremonia de titulación de diciembre de 2026 recibí el Premio Adolfo Ibáñez Boggiano, que destaca la trayectoria académica y representar los valores de la universidad.',
+      links:[{label:'Publicación sobre la ceremonia y el premio (LinkedIn)', url:LI_CEREMONY}] },
+    en: { tag:'Aug–Dec 2026 · Universidad Adolfo Ibáñez', title:'Graduation: three degrees, one thesis and Adolfo Ibáñez Boggiano Award',
+      body:'In August 2026 I defended my thesis for the degrees of Civil Engineering in Energy, Civil Industrial Engineering and MSc in Data Science, all with the maximum grade, 7.0. Final grades were 6.40 in Energy Engineering and 6.51 in the MSc. I studied on the Academic Excellence Scholarship (2021–2026) and the Academic Honor Scholarship (2022–2025).\n\nAt the December 2026 graduation ceremony I received the Adolfo Ibáñez Boggiano Award, recognizing academic trajectory and embodying the university\'s values.',
+      links:[{label:'LinkedIn post on the ceremony and award', url:LI_CEREMONY}] },
+    photos:['/assets/images/ceremony-award.webp','/assets/images/ceremony-group.webp','/assets/images/defense-family.webp','/assets/images/graduation-photo.webp'],
+    embed_html: li('urn:li:ugcPost:7536070027549155328')
   },
 
   about: {
@@ -174,6 +176,16 @@ var CARD_DATA = {
   },
 
   /* ---------- Archive (reverse-chronological) ---------- */
+  premio_aib: { year:'2026', cats:'awards', icon:'graduation', c1:'#1B2A52', c2:'#E8C76B',
+    es: { tag:'Dic 2026 · Facultad de Ingeniería y Ciencias UAI', title:'Premio Adolfo Ibáñez Boggiano',
+      body:'Recibido en la ceremonia de titulación de diciembre de 2026 en la Universidad Adolfo Ibáñez. La distinción destaca la trayectoria académica y representar los valores de la universidad.\n\nCierra un recorrido iniciado en 2021 con la doble titulación en Ingeniería Civil en Energía e Ingeniería Civil Industrial y el Magíster en Ciencia de Datos, combinando investigación en clima y energía, docencia y trabajo comunitario.',
+      links:[{label:'Publicación en LinkedIn', url:LI_CEREMONY}] },
+    en: { tag:'Dec 2026 · UAI Faculty of Engineering and Science', title:'Adolfo Ibáñez Boggiano Award',
+      body:'Received at the December 2026 graduation ceremony at Universidad Adolfo Ibáñez. The distinction recognizes academic trajectory and embodying the university\'s values.\n\nIt closes a journey that began in 2021 across a dual degree in Civil Engineering in Energy and Civil Industrial Engineering and an MSc in Data Science, combining climate and energy research, teaching and community work.',
+      links:[{label:'LinkedIn post', url:LI_CEREMONY}] },
+    photos:['/assets/images/ceremony-award.webp','/assets/images/ceremony-group.webp'],
+    embed_html: li('urn:li:ugcPost:7536070027549155328')
+  },
   calabria: { year:'2026', cats:'research', icon:'calabria', c1:'#3DAA68', c2:'#E2574C',
     es: { tag:'Ene–Mar 2026 · Italia', title:'Estadía de investigación en la Universidad de Calabria',
       body:'Una beca de movilidad internacional Next Generation EU (proyecto herIT4Future) financió tres meses de investigación en la Universidad de Calabria, Italia, para avanzar mi tesis. Data Observatory publicó una nota sobre la estadía.',
@@ -203,10 +215,10 @@ var CARD_DATA = {
   },
   fellowships: { year:'2022–26', cats:'awards', icon:'hackathon', c1:'#B88E14', c2:'#B3203C',
     es: { tag:'Becas, fondos y premios', title:'Becas y fondos',
-      body:'Beca de movilidad internacional, Universidad de Calabria, Next Generation EU (2026). Beca Tesis de Data Observatory (2025–2026). Fondo de Investigación FEI, UAI, para el proyecto "El futuro de las olas de calor en Chile bajo cambio climático" (2025). Programa de movilidad "La Ruta del Sol", AtaMoSTeC y SERC Chile (2024). Beca completa Santander Open Academy (2023). Premio a uno de los tres mejores proyectos de investigación de pregrado de la UAI y Beca TID (2022). Beca de Excelencia Académica (2021–2026) y Beca de Honor Académico (2022–2025).',
+      body:'Premio Adolfo Ibáñez Boggiano a la trayectoria académica y valores universitarios (2026). Beca de movilidad internacional, Universidad de Calabria, Next Generation EU (2026). Beca Tesis de Data Observatory (2025–2026). Fondo de Investigación FEI, UAI, para el proyecto "El futuro de las olas de calor en Chile bajo cambio climático" (2025). Programa de movilidad "La Ruta del Sol", AtaMoSTeC y SERC Chile (2024). Beca completa Santander Open Academy (2023). Premio a uno de los tres mejores proyectos de investigación de pregrado de la UAI y Beca TID (2022). Beca de Excelencia Académica (2021–2026) y Beca de Honor Académico (2022–2025).',
       links:[] },
     en: { tag:'Fellowships, grants and awards', title:'Fellowships and grants',
-      body:'International mobility fellowship, University of Calabria, Next Generation EU (2026). Data Observatory Thesis Grant (2025–2026). FEI Research Grant, UAI, for the project "The future of heatwaves in Chile under climate change" (2025). "La Ruta del Sol" mobility programme, AtaMoSTeC and SERC Chile (2024). Full Santander Open Academy scholarship (2023). Award for one of the top three undergraduate research projects at UAI, and TID Scholarship (2022). Academic Excellence Scholarship (2021–2026) and Academic Honor Scholarship (2022–2025).',
+      body:'Adolfo Ibáñez Boggiano Award for academic trajectory and university values (2026). International mobility fellowship, University of Calabria, Next Generation EU (2026). Data Observatory Thesis Grant (2025–2026). FEI Research Grant, UAI, for the project "The future of heatwaves in Chile under climate change" (2025). "La Ruta del Sol" mobility programme, AtaMoSTeC and SERC Chile (2024). Full Santander Open Academy scholarship (2023). Award for one of the top three undergraduate research projects at UAI, and TID Scholarship (2022). Academic Excellence Scholarship (2021–2026) and Academic Honor Scholarship (2022–2025).',
       links:[] }
   },
   naturecomms: { year:'2025', cats:'research', icon:'naturecomms', c1:'#A41E22', c2:'#6E8EA8',
@@ -340,7 +352,7 @@ var CARD_DATA = {
   }
 };
 
-var ARCHIVE_ORDER = ['press_metro','press_uai','press_sur','press_eldia','press_do','calabria','conference','ssrn','fellowships','naturecomms','uaifeature','pvcv','atamostec','upenn','hackathon','acciona','tid','docongress','nature','teaching','amigo','admission'];
+var ARCHIVE_ORDER = ['premio_aib','press_metro','press_uai','press_sur','press_eldia','press_do','calabria','conference','ssrn','fellowships','naturecomms','uaifeature','pvcv','atamostec','upenn','hackathon','acciona','tid','docongress','nature','teaching','amigo','admission'];
 
 /* English strings for static sections (Spanish lives in index.html so the page reads with no JS). */
 var I18N_EN = {
@@ -406,8 +418,10 @@ var I18N_EN = {
   "deg.2.m":"Dual degree with Energy Engineering",
   "deg.3.h":"MSc in Data Science",
   "deg.3.m":"2025 to 2026 · final grade 6.51 / 7.0",
+  "deg.award":"At the December 2026 graduation ceremony I received the Adolfo Ibáñez Boggiano Award, a faculty distinction recognizing academic trajectory and embodying the university's values.",
   "deg.cta":"Photos and details",
   "deg.cap1":"With my thesis advisor and family after the defense.",
+  "deg.cap2":"Graduation ceremony and Adolfo Ibáñez Boggiano Award.",
   "pubs.h":"Publications and talks",
   "pubs.papers":"Papers",
   "pubs.talks":"Talks and posters",
@@ -427,8 +441,8 @@ var I18N_EN = {
   "pubs.c5":"1st Data Observatory Data Science Congress",
   "li.h":"Recent activity on LinkedIn",
   "li.p":"Where I share milestones as they happen.",
-  "li.1.t":"I defended my thesis",
-  "li.1.p":"Three degrees, all with the maximum grade, 7.0.",
+  "li.1.t":"Adolfo Ibáñez Boggiano Award",
+  "li.1.p":"Graduation ceremony for three degrees and recognition for academic trajectory and UAI values.",
   "li.2.t":"The paper is out",
   "li.2.p":"Shared the publication in the International Journal of Climatology with my research group.",
   "li.3.t":"Presenting in Lisbon",
@@ -449,7 +463,7 @@ var I18N_EN = {
   "tools.l":"Spanish native · English B2 · IEEE member",
   "c.h":"Let's talk",
   "c.p":"Open to conversations about power-system resilience, climate risk, carbon markets and data infrastructure.",
-  "c.updated":"Updated September 2026",
+  "c.updated":"Updated December 2026",
   "m.close":"Close",
   "m.prev":"Previous photo",
   "m.next":"Next photo",

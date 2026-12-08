@@ -244,6 +244,7 @@ figcaption { font-size:.85rem; color:var(--ink-3); margin-top:10px; }
 a.li-card:hover { transform:translateY(-4px); }
 .li-card img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-bottom:14px; }
 .li-card img.li-top { object-position:50% 0; }
+.li-card img.li-right { object-position:100% 50%; }
 .li-card h3 { font-family:var(--serif); font-weight:480; font-size:1.3rem; line-height:1.2; margin-bottom:4px; }
 .li-card p { color:var(--ink-2); font-size:.98rem; }
 

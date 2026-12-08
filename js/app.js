@@ -127,7 +127,7 @@
     { y:'2025', alt:.50, open:'conference', es:'SICyR, CEES y beca de tesis', en:'SICyR, CEES and thesis grant' },
     { y:'2026', alt:.66, open:'calabria', es:'Calabria, Italia', en:'Calabria, Italy' },
     { y:'2026', alt:.82, open:'eeeic', es:'Lisboa, EEEIC', en:'Lisbon, EEEIC' },
-    { y:'2026', alt:.96, open:'defense', es:'Titulación y paper publicado', en:'Graduation and published paper' }
+    { y:'2026', alt:.96, open:'defense', es:'Titulación, paper y Premio A. Ibáñez Boggiano', en:'Graduation, paper and A. Ibáñez Boggiano Award' }
   ];
   var trail = document.getElementById('trail');
   var trailBuilt = false;
