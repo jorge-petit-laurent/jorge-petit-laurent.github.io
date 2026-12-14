@@ -177,21 +177,19 @@ var CARD_DATA = {
 
   /* ---------- Archive (reverse-chronological) ---------- */
   olasdecalor: { year:'2026', cats:'research data', icon:'heatwave', c1:'#D9534F', c2:'#E8A23D',
-    es: { tag:'Plataforma interactiva · Data Observatory · 2026', title:'Explorador de Olas de Calor (olasdecalor.dataobservatory.net)',
-      body:'Motivado por mi tesis de magíster, la Beca Tesis en Data Observatory y el artículo publicado en el International Journal of Climatology, creé y desarrollé junto al equipo de Data Observatory esta plataforma abierta para explorar las proyecciones climáticas comuna por comuna en Chile continental.\n\nCompara el periodo histórico (1980–2010) con el futuro (2050–2080) bajo dos escenarios de altas emisiones (SSP3-7.0 y SSP5-8.5) a partir de simulaciones del modelo climático regional CNRM-ALADIN (12,5 km), corregidas contra CR2MET v2.5 mediante mapeo de cuantiles insesgado (UQM). Permite consultar frecuencia, duración, intensidad, magnitud, estacionalidad y razón de riesgo de olas de calor y de frío.\n\nDesarrollada con el equipo de Data Observatory (Alejandro Antilao, Mauricio Leiva y Carol Sepúlveda) y el equipo científico integrado por Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick y Pierre Nabat.',
+    es: { tag:'Plataforma interactiva · Data Observatory · 2026', title:'Explorador de Olas de Calor',
+      body:'Motivado por mi tesis de magíster, la Beca Tesis en Data Observatory y el artículo publicado en el International Journal of Climatology, creé y desarrollé junto al equipo de Data Observatory esta plataforma abierta para explorar proyecciones climáticas comuna por comuna en Chile continental. Compara 1980–2010 frente a 2050–2080 (SSP3-7.0 y SSP5-8.5) con simulaciones CNRM-ALADIN (12,5 km) corregidas contra CR2MET v2.5 (UQM), mostrando frecuencia, duración, intensidad, magnitud, estacionalidad y razón de riesgo.\n\nDesarrollada junto a Data Observatory (Alejandro Antilao, Mauricio Leiva y Carol Sepúlveda) y el equipo científico integrado por Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick y Pierre Nabat.',
       links:[
         {label:'Abrir Explorador de Olas de Calor', url:'https://olasdecalor.dataobservatory.net'},
-        {label:'Ir directo al mapa (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
-        {label:'Metodología y equipo (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'},
-        {label:'Artículo base (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'}
+        {label:'Ir al mapa interactivo (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
+        {label:'Metodología y equipo (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'}
       ] },
-    en: { tag:'Interactive platform · Data Observatory · 2026', title:'Heatwave Explorer (olasdecalor.dataobservatory.net)',
-      body:'Motivated by my MSc thesis, the Data Observatory Thesis Grant and the paper published in the International Journal of Climatology, I created and developed this open platform together with Data Observatory so anyone can explore climate projections commune by commune across continental Chile.\n\nIt compares the historical period (1980–2010) against the future (2050–2080) under two high-emission scenarios (SSP3-7.0 and SSP5-8.5) from CNRM-ALADIN regional climate model simulations (12.5 km), bias-corrected against CR2MET v2.5 using unbiased quantile mapping (UQM). Users can inspect frequency, duration, intensity, magnitude, seasonality and risk ratio for both heatwaves and cold waves.\n\nBuilt alongside Data Observatory\'s engineering team (Alejandro Antilao, Mauricio Leiva and Carol Sepúlveda) and the scientific team of Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick and Pierre Nabat.',
+    en: { tag:'Interactive platform · Data Observatory · 2026', title:'Heatwave Explorer',
+      body:'Motivated by my MSc thesis, the Data Observatory Thesis Grant and the paper published in the International Journal of Climatology, I created and developed this open platform with Data Observatory to explore climate projections commune by commune across continental Chile. It compares 1980–2010 against 2050–2080 (SSP3-7.0 and SSP5-8.5) using 12.5 km CNRM-ALADIN simulations bias-corrected against CR2MET v2.5 (UQM), showing frequency, duration, intensity, magnitude, seasonality and risk ratio.\n\nBuilt with Data Observatory\'s engineering team (Alejandro Antilao, Mauricio Leiva and Carol Sepúlveda) and the scientific team of Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick and Pierre Nabat.',
       links:[
         {label:'Open Heatwave Explorer', url:'https://olasdecalor.dataobservatory.net'},
-        {label:'Go straight to the map (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
-        {label:'Methodology and team (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'},
-        {label:'Underlying paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'}
+        {label:'Go to interactive map (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
+        {label:'Methodology and team (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'}
       ] }
   },
   premio_aib: { year:'2026', cats:'awards', icon:'graduation', c1:'#1B2A52', c2:'#E8C76B',
@@ -418,6 +416,7 @@ var I18N_EN = {
   "res.exp.p":"Motivated by my thesis, the Data Observatory fellowship and the paper, this open platform shows commune by commune how heatwaves and cold waves are projected to change across continental Chile (1980–2010 vs. 2050–2080, under SSP3-7.0 and SSP5-8.5), built from the 12.5 km CNRM-ALADIN simulations. I created and developed it alongside the Data Observatory team.",
   "res.exp.cta":"Open explorer",
   "res.exp.cta2":"Details and team",
+  "res.exp.fig":"Explorer view in Santiago: projected change in frequency, duration, intensity, magnitude and return period.",
   "res.lis.k":"Oral presentation · Lisbon, 29 June 2026",
   "res.lis.t":"Substation-level heat-wave vulnerability of the Chilean grid under global warming",
   "res.lis.p":"Presented at the 26th IEEE EEEIC & I&CPS Europe, with Cristian Martínez-Villalobos and Katerina Goubanova (CEAZA).",
@@ -459,7 +458,7 @@ var I18N_EN = {
   "pubs.t3":"Daylight photoluminescence imaging of PV modules under power curtailment and background mismatch",
   "pubs.t3v":"SSRN preprint, co-author",
   "pubs.t4":"Heatwave Explorer: heatwave projections in Chile",
-  "pubs.t4v":"Data Observatory Foundation · <span class=\"mono\">olasdecalor.dataobservatory.net</span>",
+  "pubs.t4v":"Data Observatory · <span class=\"mono\">olasdecalor.dataobservatory.net</span>",
   "pubs.c1":"26th IEEE EEEIC & I&CPS Europe · Lisbon, Portugal",
   "pubs.c2":"2nd International Symposium on Climate and Resilience, SICyR · \"The future of heatwaves in Chile\"",
   "pubs.c3":"5th Conference on Energy, Efficiency and Environmental Sustainability, CEES · \"Effects of heatwaves on electricity demand in Chile under climate change\"",

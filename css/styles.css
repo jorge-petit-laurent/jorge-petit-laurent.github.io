@@ -207,11 +207,12 @@ figcaption { font-size:.85rem; color:var(--ink-3); margin-top:10px; }
 .res-calabria { margin-top:clamp(28px, 4vw, 48px); padding-top:22px; border-top:1px solid var(--line); }
 .res-calabria .link-btn { display:inline-block; margin-top:8px; }
 .res-calabria .res-title { margin-block:4px 0; }
-.res-explorer { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:18px clamp(24px, 4vw, 56px); align-items:center; padding:clamp(24px, 3.2vw, 36px); background:var(--card); border-radius:var(--leaf); box-shadow:inset 0 0 0 1px var(--line); }
-.res-explorer-txt .res-title { margin-block:6px 10px; }
-.res-explorer-txt p:not(.meta) { max-width:66ch; }
-.res-explorer-act .actions { margin-top:0 !important; }
-.res-explorer-act .doi { margin-top:10px; }
+.res-explorer { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0, 6fr) minmax(0, 6fr); gap:clamp(20px, 3.4vw, 56px); align-items:center; padding-block:clamp(36px, 5vw, 64px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.res-explorer figure { margin:0; }
+.res-explorer .leaf { background:#181a1f; }
+.res-explorer .leaf img { height:auto; }
+.res-explorer figcaption { padding:12px 16px 14px; background:var(--card); margin:0; }
+.res-explorer-txt > p + p { margin-top:12px; }
 
 /* ===== Degrees ===== */
 .degrees { background:var(--deep); color:var(--on-deep); position:relative; }
@@ -344,6 +345,7 @@ a.li-card:hover { transform:translateY(-4px); }
   .res-thesis, .res-lisbon { grid-column:1 / -1; }
   .res-paper { grid-template-columns:1fr; }
   .res-explorer { grid-template-columns:1fr; }
+  .res-explorer figure { order:-1; }
   .ext { grid-template-columns:1fr; }
   .ext-col + .ext-col { margin-top:22px; }
   .res-lisbon { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:0 28px; align-items:start; }
