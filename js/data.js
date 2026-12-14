@@ -46,10 +46,10 @@ var CARD_DATA = {
   paper: {
     es: { tag:'Int. Journal of Climatology · 2026', title:'El futuro de las olas de calor en Chile',
       body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", publicado en el International Journal of Climatology. Usé el modelo climático regional CNRM-ALADIN (12,5 km) con temperaturas corregidas por mapeo cuantílico para proyectar duración, intensidad y magnitud de las olas de calor en Chile bajo dos escenarios de altas emisiones. En Santiago, hacia 2080 la temporada cálida se alarga 90 %; a nivel país, el riesgo de eventos extremos crece más en duración y magnitud que en intensidad, con un punto crítico en el valle central. La imagen es la Figura 10 del artículo; el resumen completo está en la sección de investigación.',
-      links:[{label:'Artículo (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
+      links:[{label:'Artículo (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'Explorador de Olas de Calor (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
     en: { tag:'Int. Journal of Climatology · 2026', title:'The future of heatwaves in Chile',
       body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", published in the International Journal of Climatology. I used the CNRM-ALADIN regional climate model (12.5 km) with quantile-mapped temperatures to project heat-wave duration, intensity and magnitude in Chile under two high-emission scenarios. In Santiago, the warm season lengthens by 90 % by 2080; nationwide, the risk of extreme events grows more in duration and magnitude than in intensity, with a hot spot in the central valley. The image is Figure 10 of the paper; the full summary is in the research section.',
-      links:[{label:'Paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
+      links:[{label:'Paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'Heatwave Explorer (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
     photos:['/assets/images/paper-fig10.webp','/assets/images/paper-figure.webp']
   },
 
@@ -66,10 +66,10 @@ var CARD_DATA = {
   thesis: {
     es: { tag:'Magíster en Ciencia de Datos · UAI', title:'Tesis: olas de calor y demanda eléctrica',
       body:'"Efectos de las olas de calor en la demanda eléctrica en Chile bajo cambio climático". Estimé la sensibilidad de la demanda a las olas de calor en 397 subestaciones del SEN, cruzando proyecciones climáticas horarias (12,5 km) con retiros de energía por barra y cliente entre 2017 y 2025. Ajusté 2.529 modelos aditivos generalizados (R, mgcv) en el clúster HPC de la facultad: la respuesta térmica difiere entre macrozonas y entre clientes regulados y libres, y el impacto se concentra en eventos extremos y en el Norte Grande, algo que un análisis agregado nacional no revela. La defendí en agosto de 2026 con nota 7,0. Fue financiada por el Fondo FEI de la UAI (2025) y la Beca Tesis de Data Observatory (2025–2026), donde presenté avances en la Sesión DO Science de noviembre de 2025.',
-      links:[] },
+      links:[{label:'Explorador de Olas de Calor (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'}] },
     en: { tag:'MSc in Data Science · UAI', title:'Thesis: heatwaves and electricity demand',
       body:'"Effects of heat waves on electricity demand in Chile under climate change". I estimated the sensitivity of demand to heat waves at 397 substations of the national grid, combining hourly climate projections (12.5 km) with energy withdrawals by busbar and customer from 2017 to 2025. I fitted 2,529 generalized additive models (R, mgcv) on the faculty\'s HPC cluster: the thermal response differs across macro-zones and between regulated and free customers, and the impact concentrates in extreme events and in the Norte Grande region, which a national aggregate analysis does not reveal. I defended it in August 2026 with a 7.0. It was funded by UAI\'s FEI Research Grant (2025) and the Data Observatory Thesis Grant (2025–2026), where I presented progress at the DO Science Session in November 2025.',
-      links:[] },
+      links:[{label:'Heatwave Explorer (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'}] },
     embed_html: li('urn:li:ugcPost:7398827399653560320')
   },
 
@@ -176,6 +176,24 @@ var CARD_DATA = {
   },
 
   /* ---------- Archive (reverse-chronological) ---------- */
+  olasdecalor: { year:'2026', cats:'research data', icon:'heatwave', c1:'#D9534F', c2:'#E8A23D',
+    es: { tag:'Plataforma interactiva · Data Observatory · 2026', title:'Explorador de Olas de Calor (olasdecalor.dataobservatory.net)',
+      body:'Motivado por mi tesis de magíster, la Beca Tesis en Data Observatory y el artículo publicado en el International Journal of Climatology, creé y desarrollé junto al equipo de Data Observatory esta plataforma abierta para explorar las proyecciones climáticas comuna por comuna en Chile continental.\n\nCompara el periodo histórico (1980–2010) con el futuro (2050–2080) bajo dos escenarios de altas emisiones (SSP3-7.0 y SSP5-8.5) a partir de simulaciones del modelo climático regional CNRM-ALADIN (12,5 km), corregidas contra CR2MET v2.5 mediante mapeo de cuantiles insesgado (UQM). Permite consultar frecuencia, duración, intensidad, magnitud, estacionalidad y razón de riesgo de olas de calor y de frío.\n\nDesarrollada con el equipo de Data Observatory (Alejandro Antilao, Mauricio Leiva y Carol Sepúlveda) y el equipo científico integrado por Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick y Pierre Nabat.',
+      links:[
+        {label:'Abrir Explorador de Olas de Calor', url:'https://olasdecalor.dataobservatory.net'},
+        {label:'Ir directo al mapa (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
+        {label:'Metodología y equipo (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'},
+        {label:'Artículo base (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'}
+      ] },
+    en: { tag:'Interactive platform · Data Observatory · 2026', title:'Heatwave Explorer (olasdecalor.dataobservatory.net)',
+      body:'Motivated by my MSc thesis, the Data Observatory Thesis Grant and the paper published in the International Journal of Climatology, I created and developed this open platform together with Data Observatory so anyone can explore climate projections commune by commune across continental Chile.\n\nIt compares the historical period (1980–2010) against the future (2050–2080) under two high-emission scenarios (SSP3-7.0 and SSP5-8.5) from CNRM-ALADIN regional climate model simulations (12.5 km), bias-corrected against CR2MET v2.5 using unbiased quantile mapping (UQM). Users can inspect frequency, duration, intensity, magnitude, seasonality and risk ratio for both heatwaves and cold waves.\n\nBuilt alongside Data Observatory\'s engineering team (Alejandro Antilao, Mauricio Leiva and Carol Sepúlveda) and the scientific team of Cristian Martínez-Villalobos, Katerina Goubanova, Cristián Chadwick and Pierre Nabat.',
+      links:[
+        {label:'Open Heatwave Explorer', url:'https://olasdecalor.dataobservatory.net'},
+        {label:'Go straight to the map (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
+        {label:'Methodology and team (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'},
+        {label:'Underlying paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'}
+      ] }
+  },
   premio_aib: { year:'2026', cats:'awards', icon:'graduation', c1:'#1B2A52', c2:'#E8C76B',
     es: { tag:'Dic 2026 · Facultad de Ingeniería y Ciencias UAI', title:'Premio Adolfo Ibáñez Boggiano',
       body:'Recibido en la ceremonia de titulación de diciembre de 2026 en la Universidad Adolfo Ibáñez. La distinción destaca la trayectoria académica y representar los valores de la universidad.\n\nCierra un recorrido iniciado en 2021 con la doble titulación en Ingeniería Civil en Energía e Ingeniería Civil Industrial y el Magíster en Ciencia de Datos, combinando investigación en clima y energía, docencia y trabajo comunitario.',
@@ -352,7 +370,7 @@ var CARD_DATA = {
   }
 };
 
-var ARCHIVE_ORDER = ['premio_aib','press_metro','press_uai','press_sur','press_eldia','press_do','calabria','conference','ssrn','fellowships','naturecomms','uaifeature','pvcv','atamostec','upenn','hackathon','acciona','tid','docongress','nature','teaching','amigo','admission'];
+var ARCHIVE_ORDER = ['premio_aib','olasdecalor','press_metro','press_uai','press_sur','press_eldia','press_do','calabria','conference','ssrn','fellowships','naturecomms','uaifeature','pvcv','atamostec','upenn','hackathon','acciona','tid','docongress','nature','teaching','amigo','admission'];
 
 /* English strings for static sections (Spanish lives in index.html so the page reads with no JS). */
 var I18N_EN = {
@@ -395,6 +413,11 @@ var I18N_EN = {
   "res.paper.p":"Using a 12.5 km regional climate model, the paper quantifies how the duration, intensity and magnitude of heat waves change in Chile. The most extreme grow far more than the moderate ones, especially in the north and the central valley.",
   "res.paper.cta":"Read the paper",
   "res.paper.cta2":"Extended abstract",
+  "res.exp.k":"Open interactive platform · Data Observatory · 2026",
+  "res.exp.t":"Heatwave Explorer",
+  "res.exp.p":"Motivated by my thesis, the Data Observatory fellowship and the paper, this open platform shows commune by commune how heatwaves and cold waves are projected to change across continental Chile (1980–2010 vs. 2050–2080, under SSP3-7.0 and SSP5-8.5), built from the 12.5 km CNRM-ALADIN simulations. I created and developed it alongside the Data Observatory team.",
+  "res.exp.cta":"Open explorer",
+  "res.exp.cta2":"Details and team",
   "res.lis.k":"Oral presentation · Lisbon, 29 June 2026",
   "res.lis.t":"Substation-level heat-wave vulnerability of the Chilean grid under global warming",
   "res.lis.p":"Presented at the 26th IEEE EEEIC & I&CPS Europe, with Cristian Martínez-Villalobos and Katerina Goubanova (CEAZA).",
@@ -423,17 +446,20 @@ var I18N_EN = {
   "deg.cap1":"With my thesis advisor and family after the defense.",
   "deg.cap2":"Graduation ceremony and Adolfo Ibáñez Boggiano Award.",
   "pubs.h":"Publications and talks",
-  "pubs.papers":"Papers",
+  "pubs.papers":"Papers and platforms",
   "pubs.talks":"Talks and posters",
   "pubs.oral":"Oral",
   "pubs.poster":"Poster",
   "pubs.preprint":"Preprint",
   "pubs.article":"Article",
   "pubs.conf":"Conference paper",
+  "pubs.platform":"Platform",
   "pubs.t1":"The future of atmospheric heatwaves in Chile projected by a regional climate model",
   "pubs.t2":"Substation-level heat-wave vulnerability of the Chilean grid under global warming",
   "pubs.t3":"Daylight photoluminescence imaging of PV modules under power curtailment and background mismatch",
   "pubs.t3v":"SSRN preprint, co-author",
+  "pubs.t4":"Heatwave Explorer: heatwave projections in Chile",
+  "pubs.t4v":"Data Observatory Foundation · <span class=\"mono\">olasdecalor.dataobservatory.net</span>",
   "pubs.c1":"26th IEEE EEEIC & I&CPS Europe · Lisbon, Portugal",
   "pubs.c2":"2nd International Symposium on Climate and Resilience, SICyR · \"The future of heatwaves in Chile\"",
   "pubs.c3":"5th Conference on Energy, Efficiency and Environmental Sustainability, CEES · \"Effects of heatwaves on electricity demand in Chile under climate change\"",
