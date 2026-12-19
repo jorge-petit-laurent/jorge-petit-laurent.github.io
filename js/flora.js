@@ -6,7 +6,8 @@ var PLANTS = [["f00",398,514,0.0331,0,68,"F"],["f01",362,514,0.0331,0,59,"F"],["
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 var lowEnd = !fine || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-var dprCap = Math.min(window.devicePixelRatio || 1, fine ? 2 : 1.5);
+// resolución de las láminas: hasta 2x en escritorio y 1x en táctil; la versión grande pesa el doble y en un teléfono no se nota
+var dprCap = Math.min(window.devicePixelRatio || 1, fine ? 2 : 1);
 var doc = document.documentElement;
 var curtains = [], tip = null;
 
@@ -100,7 +101,7 @@ function build(c){
 
   var W = c.box.clientWidth, H = c.box.clientHeight, cx = W / 2, cy = H / 2;
   var small = Math.min(innerWidth, innerHeight * 1.2) < 700, mid = innerWidth < 1100;
-  var counts = small ? [6, 14, 6] : mid ? [9, 20, 8] : [12, 26, 10];
+  var counts = small ? [3, 10, 5] : mid ? [9, 20, 8] : [12, 26, 10];   // en pantallas chicas el fondo casi no se ve: menos láminas
   populate(c, counts);
 
   var opening = c.mode === 'open';
@@ -165,16 +166,13 @@ function build(c){
   c.tl = tl;
 }
 
-/* entrada al cargar: las láminas brotan desde el marco y aparece la cartela */
+/* entrada al cargar: las láminas brotan desde el marco; la cartela con el nombre y la propuesta se ve desde el primer instante */
 function intro(c){
   var cart = document.querySelector('#c-name .cart');
-  var words = document.querySelectorAll('.hero-name .w > span');
   var tl = gsap.timeline({ delay: 0.1 });
   tl.from(c.items.map(function(it){ return it.gr; }), { yPercent: 62, scale: 0.55, autoAlpha: 0, duration: 1.6, ease: 'expo.out',
     stagger: { each: 0.014, from: 'random' }, clearProps: 'transform,opacity,visibility' }, 0);
-  tl.from(cart, { autoAlpha: 0, y: 18, duration: 1.1, ease: 'power3.out' }, 0.45);
-  tl.from(words, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.09 }, 0.6);
-  tl.from(cart.querySelectorAll('.hero-role, .hero-lede, .hint'), { autoAlpha: 0, y: 10, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 0.85);
+  tl.from(cart.querySelector('.hint'), { autoAlpha: 0, y: 10, duration: 0.8, ease: 'power2.out' }, 0.85);
   tl.add(function(){ var o = cart.querySelector('.orn'); if (o) o.classList.add('is-in'); }, 0.95);
   tl.add(function(){ cart.classList.add('is-grown'); }, 1.05);
 }

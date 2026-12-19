@@ -21,7 +21,7 @@ var CARD_DATA = {
   /* ---------- Featured (opened from the main sections) ---------- */
   sherpas: {
     es: { tag:'Jul 2025 – presente · remoto', title:'Climate Mitigation & Data Engineer en Sherpas',
-      body:'Sherpas es una consultora de mercados de carbono bajo el Artículo 6 del Acuerdo de París. Fundé su área de datos y construí desde cero la infraestructura en la nube (BigQuery, Cloud Run, Neo4j) con la que el equipo trabaja los datos del Coordinador Eléctrico Nacional. Sobre ella corre la metodología de reducción de emisiones para baterías (BESS), que simula el despacho hora a hora del SEN y hoy respalda doce proyectos, cerca de 1,3 GW. En paralelo a mis demás funciones construí SEN Energy Data (sen.sherpas.net), una herramienta interna que conecta los datos del sistema eléctrico con el asistente de IA de cada usuario. En 2026 Sherpas estructuró la primera autorización mundial de un BESS bajo el Artículo 6.2: 228 MW de baterías de litio en Atacama, junto a Colbún y financiados por la Fundación KliK de Suiza.',
+      body:'Sherpas es una consultora de mercados de carbono bajo el Artículo 6 del Acuerdo de París. Fundé su área de datos y construí desde cero SEN Energy Data (sen.sherpas.net), la plataforma en la nube (BigQuery, Cloud Run, Neo4j) con la que el equipo trabaja los datos del Coordinador Eléctrico Nacional y que, mediante un servidor MCP, se conecta con el asistente de IA de cada usuario. Sobre ella corre la metodología de reducción de emisiones para baterías (BESS), que simula el despacho hora a hora del SEN y hoy respalda doce proyectos, cerca de 1,3 GW. En 2026 Sherpas estructuró la primera autorización mundial de un BESS bajo el Artículo 6.2: 228 MW de baterías de litio en Atacama, junto a Colbún y financiados por la Fundación KliK de Suiza.',
       links:[
         {label:'sherpas.net', url:'https://www.sherpas.net/'},
         {label:'SEN Energy Data (sen.sherpas.net)', url:'https://sen.sherpas.net'},
@@ -31,7 +31,7 @@ var CARD_DATA = {
         {label:'Sherpas en 2025: cultura de equipo', url:'https://www.linkedin.com/posts/sherpas-net_celebrating-2025-by-living-up-to-our-name-activity-7414372535972036609-Sfsd'}
       ] },
     en: { tag:'Jul 2025 – present · remote', title:'Climate Mitigation & Data Engineer at Sherpas',
-      body:'Sherpas is a carbon-markets consultancy working under Article 6 of the Paris Agreement. I founded its data area and built the cloud infrastructure (BigQuery, Cloud Run, Neo4j) the team uses to work with data from Chile\'s National Electric Coordinator. On top of it runs the emission-reduction methodology for battery storage (BESS), which simulates dispatch of the national grid hour by hour and now supports twelve projects, about 1.3 GW. Alongside my other duties I built SEN Energy Data (sen.sherpas.net), an internal tool that connects Chilean grid data to each user\'s own AI assistant. In 2026 Sherpas structured the world\'s first BESS authorization under Article 6.2: 228 MW of lithium-ion batteries in Atacama, with Colbún and financed by Switzerland\'s KliK Foundation.',
+      body:'Sherpas is a carbon-markets consultancy working under Article 6 of the Paris Agreement. I founded its data area and built SEN Energy Data (sen.sherpas.net) from scratch: the cloud platform (BigQuery, Cloud Run, Neo4j) the team uses to work with data from Chile\'s National Electric Coordinator, which connects to each user\'s own AI assistant through an MCP server. On top of it runs the emission-reduction methodology for battery storage (BESS), which simulates dispatch of the national grid hour by hour and now supports twelve projects, about 1.3 GW. In 2026 Sherpas structured the world\'s first BESS authorization under Article 6.2: 228 MW of lithium-ion batteries in Atacama, with Colbún and financed by Switzerland\'s KliK Foundation.',
       links:[
         {label:'sherpas.net', url:'https://www.sherpas.net/'},
         {label:'SEN Energy Data (sen.sherpas.net)', url:'https://sen.sherpas.net'},
@@ -45,10 +45,10 @@ var CARD_DATA = {
 
   paper: {
     es: { tag:'Int. Journal of Climatology · 2026', title:'El futuro de las olas de calor en Chile',
-      body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", publicado en el International Journal of Climatology. Usé el modelo climático regional CNRM-ALADIN (12,5 km) con temperaturas corregidas por mapeo cuantílico para proyectar duración, intensidad y magnitud de las olas de calor en Chile bajo dos escenarios de altas emisiones. En Santiago, hacia 2080 la temporada cálida se alarga 90 %; a nivel país, el riesgo de eventos extremos crece más en duración y magnitud que en intensidad, con un punto crítico en el valle central. La imagen es la Figura 10 del artículo; el resumen completo está en la sección de investigación.',
+      body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", publicado en el International Journal of Climatology. Usé el modelo climático regional CNRM-ALADIN (12,5 km) con temperaturas corregidas por mapeo cuantílico para proyectar duración, intensidad y magnitud de las olas de calor en Chile bajo dos escenarios de altas emisiones. En Santiago, hacia 2080 la temporada cálida se alarga 90 %; a nivel país, el riesgo de eventos extremos crece más en duración y magnitud que en intensidad, con un punto crítico en el valle central.\n\nQué hice: usé el modelo CNRM-ALADIN (12,5 km y 91 niveles verticales) bajo SSP5-8.5 como escenario principal y SSP3-7.0 en el material suplementario. Corregí el sesgo de las temperaturas con mapeo cuantílico no sesgado (UQM) contra CR2MET y analicé las temporadas cálida y fría en La Serena, Santiago y Concepción.\n\nSantiago: hacia 2080 la temporada cálida va de fines de noviembre a comienzos de abril, un 90 % más larga, y el período de olas de calor crece 7,8 días por década. Entre 2050–2080 y 1980–2010 la frecuencia de olas de calor sube 32 %; las más largas superan los 50 días, son hasta 3 °C más intensas y su magnitud es 120 % mayor. La ola más intensa de cada año sería 18 % más intensa y de 2,8 veces la magnitud.\n\nTodo el país (Figura 10): duración y magnitud aumentan más que la intensidad, con un punto crítico en el valle central y riesgo relativo superior a 17 en magnitud y duración. Las olas de calor de 10 días o más serían unas 54, 21 y 12 veces más frecuentes en Concepción, Santiago y La Serena, y olas tan severas como las de las temporadas de incendios de 2012, 2016/17 y 2019, de 3 a 6 veces más frecuentes.\n\nAlcance: es un solo modelo regional forzado por un solo modelo global, así que los resultados sirven como prueba de estrés para escenarios de altas emisiones.',
       links:[{label:'Artículo (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'Explorador de Olas de Calor (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
     en: { tag:'Int. Journal of Climatology · 2026', title:'The future of heatwaves in Chile',
-      body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", published in the International Journal of Climatology. I used the CNRM-ALADIN regional climate model (12.5 km) with quantile-mapped temperatures to project heat-wave duration, intensity and magnitude in Chile under two high-emission scenarios. In Santiago, the warm season lengthens by 90 % by 2080; nationwide, the risk of extreme events grows more in duration and magnitude than in intensity, with a hot spot in the central valley. The image is Figure 10 of the paper; the full summary is in the research section.',
+      body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", published in the International Journal of Climatology. I used the CNRM-ALADIN regional climate model (12.5 km) with quantile-mapped temperatures to project heat-wave duration, intensity and magnitude in Chile under two high-emission scenarios. In Santiago, the warm season lengthens by 90 % by 2080; nationwide, the risk of extreme events grows more in duration and magnitude than in intensity, with a hot spot in the central valley.\n\nWhat I did: I used the CNRM-ALADIN model (12.5 km, 91 vertical levels) with SSP5-8.5 as the main scenario and SSP3-7.0 in the supplementary material. I bias-corrected temperatures with unbiased quantile mapping (UQM) against CR2MET and analysed the warm and cold seasons in La Serena, Santiago and Concepción.\n\nSantiago: by 2080 the warm season runs from late November to early April, 90 % longer, and the heat-wave period grows by 7.8 days per decade. Between 2050–2080 and 1980–2010 heat-wave frequency rises 32 %; the longest exceed 50 days, are up to 3 °C more intense and have a magnitude 120 % greater. The most intense heat wave of each year would be 18 % more intense and 2.8 times the magnitude.\n\nNationwide (Figure 10): duration and magnitude rise more than intensity, with a hot spot in the central valley and relative risk above 17 in magnitude and duration. Heat waves of 10 days or more would be about 54, 21 and 12 times more frequent in Concepción, Santiago and La Serena, and heat waves as severe as those of the 2012, 2016/17 and 2019 wildfire seasons 3 to 6 times more frequent.\n\nScope: it is a single regional model driven by a single global model, so the results work as a stress test for high-emission scenarios.',
       links:[{label:'Paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'Heatwave Explorer (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
     photos:['/assets/images/paper-fig10.webp','/assets/images/paper-figure.webp']
   },
@@ -94,7 +94,7 @@ var CARD_DATA = {
   },
 
   /* ---------- Press ---------- */
-  press_metro: { year:'2026', cats:'press research', icon:'press', c1:'#E2574C', c2:'#E8A23D',
+  press_metro: { year:'2026', cats:'press research', icon:'mic', c1:'#E2574C', c2:'#E8A23D',
     es: { tag:'Nov 2026 · La Metro TV', title:'Olas de calor en "El Poder de Ecoactuar"',
       body:'El 21 de noviembre de 2026 conversé sobre nuestro estudio de olas de calor en "El Poder de Ecoactuar", el programa de La Metro TV conducido por Gianfranco Marcone y Daniela Seguel sobre los desafíos ambientales de Chile. El capítulo se tituló "¿Más calor en Chile?".',
       links:[
@@ -190,7 +190,8 @@ var CARD_DATA = {
         {label:'Open Heatwave Explorer', url:'https://olasdecalor.dataobservatory.net'},
         {label:'Go to interactive map (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
         {label:'Methodology and team (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'}
-      ] }
+      ] },
+    photos:['/assets/images/olasdecalor-explorer.webp']
   },
   premio_aib: { year:'2026', cats:'awards', icon:'graduation', c1:'#1B2A52', c2:'#E8C76B',
     es: { tag:'Dic 2026 · Facultad de Ingeniería y Ciencias UAI', title:'Premio Adolfo Ibáñez Boggiano',
@@ -396,14 +397,13 @@ var I18N_EN = {
   "now.i2.p":"Turned a slow, error-prone process into an automated, reproducible one with Git and automated tests. It now supports the ex-ante and ex-post evaluation of twelve battery projects, about 1.3 GW and 5.7 GWh.",
   "now.i3.h":"Validation before verifiers and regulators",
   "now.i3.p":"Defended the technical integrity of the model before independent verifiers, the Swiss KliK/FOEN programme and the Chilean environmental authorities, through data-architecture reports, responses to findings and emission-factor technical annexes. As part of that work I audited the emission factors of 1,549 generating units.",
-  "now.i4.h":"A FAIR data platform for the Chilean grid",
-  "now.i4.p":"Integrates 82 sources from the National Electric Coordinator (SIP, Infotécnica, PLABACOM), the National Energy Commission and the Water Directorate, with more than 2 billion records, into a single physical topology of unit, plant, busbar and substation. Asset names are reconciled with fuzzy matching, embeddings and LLMs, and certified indicators for curtailment, battery arbitrage, transmission congestion and ancillary services sit on top. I reconciled 45 of them with official figures: 2024 solar and wind curtailment is within 0.15% of the Coordinator's published value.",
-  "now.i5.h":"SEN Energy Data, an internal side project",
-  "now.i5.p":"Alongside my other duties I built <a href=\"https://sen.sherpas.net\" target=\"_blank\" rel=\"noopener noreferrer\">SEN Energy Data</a>, an internal Sherpas tool: a Model Context Protocol (MCP) server on Google Cloud Run that connects Chilean grid data, standardised and linked across sources, to the AI assistant each person already uses. It answers with certified metrics and cites its source. The team uses it on client projects, for example to calculate the grid emission factor for a wind farm, and it is now open as an invitation-only alpha.",
+  "now.i4.h":"SEN Energy Data, a FAIR data platform for the Chilean grid",
+  "now.i4.p":"I built <a href=\"https://sen.sherpas.net\" target=\"_blank\" rel=\"noopener noreferrer\">SEN Energy Data</a>, Sherpas' data platform for the Chilean power system. It integrates 82 sources from the National Electric Coordinator (SIP, Infotécnica, PLABACOM), the National Energy Commission and the Water Directorate, with more than 2 billion records, into a single physical topology of unit, plant, busbar and substation. Asset names are reconciled with fuzzy matching, embeddings and LLMs, and certified indicators for curtailment, battery arbitrage, transmission congestion and ancillary services sit on top. I reconciled 45 of them with official figures: 2024 solar and wind curtailment is within 0.15% of the Coordinator's published value.",
+  "now.i4.p2":"A Model Context Protocol (MCP) server on Google Cloud Run connects this data to the AI assistant each person already uses and answers with certified metrics that cite their source. The team uses it on client projects, for example to calculate the grid emission factor for a wind farm, and it is now open as an invitation-only alpha.",
   "now.i6.h":"MRV and crediting-period renewal of a wind farm",
   "now.i6.p":"Since September 2026 I have been responsible for the MRV and the renewal of the crediting period of a 33 MW wind farm under the Cercarbono standard, methodology ACM0002 and TOOL07. I validated the Coordinator's generation series, reconciled the plant's metering with the Coordinator's hour by hour, and advise on the technical side before the verifier. I also built dashboards in Looker, Colab Enterprise and Firebase for validators, authorities and clients.",
   "res.h":"Heat waves and the Chilean power grid",
-  "res.p":"The question behind my thesis, my papers and most of my talks: what happens to a power system built for one climate when the climate changes.",
+  "res.p":"I research how heat waves in Chile will change and how electricity demand responds, substation by substation.",
   "res.paper.k":"Published · 2026",
   "res.paper.t":"The future of atmospheric heatwaves in Chile projected by a regional climate model",
   "res.paper.a":"Petit-Laurent, J., Martínez-Villalobos, C., Goubanova, K., Chadwick, C. and Nabat, P.",
@@ -413,21 +413,16 @@ var I18N_EN = {
   "res.paper.cta2":"Extended abstract",
   "res.exp.k":"Open interactive platform · Data Observatory · 2026",
   "res.exp.t":"Heatwave Explorer",
-  "res.exp.p":"Motivated by my thesis, the Data Observatory fellowship and the paper, this open platform shows commune by commune how heatwaves and cold waves are projected to change across continental Chile (1980–2010 vs. 2050–2080, under SSP3-7.0 and SSP5-8.5), built from the 12.5 km CNRM-ALADIN simulations. I created and developed it alongside the Data Observatory team.",
+  "res.exp.p":"Commune-by-commune projections of heat and cold waves across continental Chile, which I created and developed with the Data Observatory team.",
   "res.exp.cta":"Open explorer",
   "res.exp.cta2":"Details and team",
-  "res.exp.fig":"Explorer view in Santiago: projected change in frequency, duration, intensity, magnitude and return period.",
   "res.lis.k":"Oral presentation · Lisbon, 29 June 2026",
   "res.lis.t":"Substation-level heat-wave vulnerability of the Chilean grid under global warming",
   "res.lis.p":"Presented at the 26th IEEE EEEIC & I&CPS Europe, with Cristian Martínez-Villalobos and Katerina Goubanova (CEAZA).",
   "res.lis.cta":"See photos and program",
   "res.th.k":"MSc thesis · defended August 2026 · grade 7.0",
   "res.th.t":"Effects of heat waves on electricity demand in Chile under climate change",
-  "res.th.p":"The result of the thesis is a map of where the grid is sensitive to heat, not a national average.",
-  "res.th.f1":"397 substations, hourly climate projections at 12.5 km and energy withdrawals by busbar and customer, 2017 to 2025.",
-  "res.th.f2":"2,529 generalized additive models fitted in R (mgcv) on the faculty HPC cluster.",
-  "res.th.f3":"The thermal response of demand differs across macro-zones and between regulated and free customers.",
-  "res.th.f4":"The climate-change impact concentrates in extreme events and in the Norte Grande, which a national aggregate does not reveal.",
+  "res.th.p":"Heat sensitivity of demand at 397 substations of the Chilean grid, with 2,529 generalized additive models fitted in R.",
   "res.th.cta":"See method and results",
   "res.cal.k":"Jan to Mar 2026 · Italy",
   "res.cal.t":"Research stay at the University of Calabria",
@@ -496,17 +491,4 @@ var I18N_EN = {
   "hero.about":"About me",
   "now.gh":"Sherpas GitHub",
   "res.paper.fig":"Figure 10 of the paper: how many times more frequent the once-a-year heat wave of the past becomes (2050–2080 versus 1980–2010).",
-  "res.th.cta2":"Funding",
-  "ext.a.h":"What I did",
-  "ext.a.p":"I used the CNRM-ALADIN regional climate model (12.5 km resolution, 91 vertical levels) to project heat waves in Chile through this century under two high-emission scenarios: SSP5-8.5 as the headline and SSP3-7.0 in the supplement. I bias-adjusted temperatures with unbiased quantile mapping (UQM) against the CR2MET observational product, and also analysed the warm and cold seasons in La Serena, Santiago and Concepción.",
-  "ext.b.h":"How Santiago changes",
-  "ext.b.1":"The warm season stretches from late November to early April by 2080, a 90 % increase. The heat-wave period grows by 7.8 days per decade and would cover more than six months, while the cold season tends to disappear.",
-  "ext.b.2":"Between 2050–2080 and 1980–2010, heat-wave frequency rises 32 %. The longest exceed 50 days, are up to 3 °C more intense and have a magnitude 120 % greater.",
-  "ext.b.3":"The most intense heat wave of each year would be 18 % more intense and 2.8 times the magnitude. Events surpassing the historical annual maximum would occur 6 to 8 times more often.",
-  "ext.c.h":"Risk across the country (Figure 10)",
-  "ext.c.p":"The maps show how many times more frequent the typical annual event of the historical climate becomes. Duration and magnitude rise more than intensity. There is a hot spot in the central valley, around 40.5° S and 34.5° S, with relative risk close to 10 for intensity and above 17 for magnitude and duration.",
-  "ext.c.1":"Heat waves of 10 days or more would be about 54, 21 and 12 times more frequent in Concepción, Santiago and La Serena.",
-  "ext.c.2":"Heat waves as severe as those of the 2012, 2016/17 and 2019 wildfire seasons would be 3 to 6 times more frequent.",
-  "ext.d.h":"Scope and limits",
-  "ext.d.p":"It is a single regional model driven by a single global model, so it does not capture the full range of uncertainty: the results work as a stress test for high-emission scenarios. Under both scenarios the response is nearly identical when compared against regional warming."
 };

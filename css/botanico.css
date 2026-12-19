@@ -8,6 +8,8 @@
   --leafmask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14C2 6 7 2 14 2c0 7-5 12-12 12z'/%3E%3C/svg%3E");
   --flowermask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg%3E%3Cellipse cx='10' cy='5' rx='3.3' ry='4.7'/%3E%3Cellipse cx='10' cy='5' rx='3.3' ry='4.7' transform='rotate(72 10 10)'/%3E%3Cellipse cx='10' cy='5' rx='3.3' ry='4.7' transform='rotate(144 10 10)'/%3E%3Cellipse cx='10' cy='5' rx='3.3' ry='4.7' transform='rotate(216 10 10)'/%3E%3Cellipse cx='10' cy='5' rx='3.3' ry='4.7' transform='rotate(288 10 10)'/%3E%3C/g%3E%3C/svg%3E");
 }
+/* visitante en inglés: el texto en español no se muestra mientras app.js aplica la traducción (el script del head lo libera a los 3 s si algo falla) */
+.i18n-wait [data-i18n]{visibility:hidden}
 /* grano de papel: una trama pequeña que se desplaza con la página (sin capas fijas ni modos de fusión) */
 body{background:var(--paper) url(../assets/lam/grain.webp) 0 0/200px 200px;transition:none}
 ::selection{background:color-mix(in srgb,var(--moss) 26%,transparent)}
@@ -140,7 +142,6 @@ body{background:var(--paper) url(../assets/lam/grain.webp) 0 0/200px 200px;trans
 
 /* pequeños gestos de respuesta */
 .work-list details[open] .d-body{animation:bloom .6s var(--ease) both}
-.ext:not([hidden]),.facts:not([hidden]){animation:bloom .7s var(--ease) both}
 @keyframes bloom{from{opacity:0;transform:translateY(-8px)}}
 .index.is-refresh .ix:not([hidden]){animation:ixIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 28ms)}
 @keyframes ixIn{from{opacity:0;transform:translateY(10px)}}

@@ -44,6 +44,8 @@
     langToggle.setAttribute('aria-pressed', isEn ? 'true' : 'false');
     applyLang(isEn ? 'en' : 'es');
     try { localStorage.setItem('jpl-lang', isEn ? 'en' : 'es'); } catch(e){}
+    // la URL refleja el idioma, así un enlace copiado abre en el mismo idioma
+    try { var u = new URL(location.href); if (isEn) u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch(e){}
   });
 
   /* ---------- archive index ---------- */
@@ -328,6 +330,7 @@
   /* ---------- initial render ---------- */
   if (isEn) { langToggle.classList.add('is-en'); langToggle.setAttribute('aria-pressed', 'true'); }
   applyLang(isEn ? 'en' : 'es');
+  doc.classList.remove('i18n-wait');
 
   /* ---------- header state + progress ---------- */
   var bar = document.getElementById('bar');

@@ -79,7 +79,17 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/botanico.css">
 <script>
-  (function(){ document.documentElement.classList.add("js"); try { if (localStorage.getItem("jpl-lang") === "en") document.documentElement.lang = "en"; } catch(e){} })();
+  /* Idioma: ?lang=en|es en la URL, luego la preferencia guardada, luego el idioma del navegador (si no incluye español). Los bots quedan en español. */
+  (function(){
+    var d = document.documentElement, l = null;
+    d.classList.add("js");
+    try { var q = new URLSearchParams(location.search).get("lang"); l = (q === "en" || q === "es") ? q : localStorage.getItem("jpl-lang"); } catch(e){}
+    if (!l && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+      var ls = navigator.languages || [navigator.language || ""];
+      if (!ls.some(function(x){ return /^es\b/i.test(x); })) l = "en";
+    }
+    if (l === "en") { d.lang = "en"; d.classList.add("i18n-wait"); setTimeout(function(){ d.classList.remove("i18n-wait"); }, 3000); }
+  })();
 </script>
 </head>
 <body>
@@ -225,6 +235,13 @@
     <path class="a" style="stroke:var(--ic-a,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v13" />
     <path class="b" style="stroke:var(--ic-b,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 7v13" />
   </symbol>
+
+  <symbol id="icon-mic" viewBox="0 0 24 24">
+    <path class="a" style="stroke:var(--ic-a,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z" />
+    <path class="b" style="stroke:var(--ic-b,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 10a7 7 0 0 0 14 0" />
+    <path class="b" style="stroke:var(--ic-b,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 21l8 0" />
+    <path class="b" style="stroke:var(--ic-b,currentColor)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 17l0 4" />
+  </symbol>
 </svg>
 
 
@@ -313,14 +330,10 @@
         <div class="d-body"><p data-i18n="now.i3.p">Defendí la integridad técnica del modelo ante verificadores independientes, el programa suizo KliK/FOEN y las autoridades ambientales chilenas, con informes de arquitectura de datos, respuestas a hallazgos y anexos técnicos de factor de emisión. Como parte de ese trabajo audité los factores de emisión de 1.549 unidades generadoras.</p></div>
       </details>
       <details>
-        <summary><h3 data-i18n="now.i4.h">Una plataforma de datos FAIR del sistema eléctrico</h3></summary>
-        <div class="d-body"><p data-i18n="now.i4.p">Integra 82 fuentes del Coordinador Eléctrico Nacional (SIP, Infotécnica, PLABACOM), la Comisión Nacional de Energía y la Dirección General de Aguas, con más de 2.000 millones de registros, en una sola topología física de unidad, central, barra y subestación. Los nombres de activos se concilian con fuzzy matching, embeddings y LLMs, y encima hay indicadores certificados de vertimiento, arbitraje de baterías, congestión de transmisión y servicios complementarios. Concilié 45 de ellos con las cifras oficiales: el vertimiento solar y eólico de 2024 difiere solo un 0,15 % del publicado por el Coordinador.</p>
-        <p class="tags"><span>BigQuery</span><span>Cloud Run</span><span>Neo4j</span></p></div>
-      </details>
-      <details>
-        <summary><h3 data-i18n="now.i5.h">SEN Energy Data, un proyecto interno en paralelo</h3></summary>
-        <div class="d-body"><p data-i18n="now.i5.p">En paralelo a mis demás funciones construí <a href="https://sen.sherpas.net" target="_blank" rel="noopener noreferrer">SEN Energy Data</a>, una herramienta interna de Sherpas: un servidor Model Context Protocol (MCP) en Google Cloud Run que conecta los datos del sistema eléctrico, estandarizados y enlazados entre sí, con el asistente de IA que cada persona ya usa. Responde con métricas certificadas y cita su fuente. El equipo lo usa en proyectos de clientes, por ejemplo para calcular el factor de emisión de la red de un parque eólico, y hoy está abierto en una alpha por invitación.</p>
-        <p class="tags"><span>MCP</span><span>LLM</span><span><a href="https://sen.sherpas.net" target="_blank" rel="noopener noreferrer">sen.sherpas.net</a></span></p></div>
+        <summary><h3 data-i18n="now.i4.h">SEN Energy Data, una plataforma de datos FAIR del sistema eléctrico</h3></summary>
+        <div class="d-body"><p data-i18n="now.i4.p">Construí <a href="https://sen.sherpas.net" target="_blank" rel="noopener noreferrer">SEN Energy Data</a>, la plataforma de datos del sistema eléctrico de Sherpas. Integra 82 fuentes del Coordinador Eléctrico Nacional (SIP, Infotécnica, PLABACOM), la Comisión Nacional de Energía y la Dirección General de Aguas, con más de 2.000 millones de registros, en una sola topología física de unidad, central, barra y subestación. Los nombres de activos se concilian con fuzzy matching, embeddings y LLMs, y encima hay indicadores certificados de vertimiento, arbitraje de baterías, congestión de transmisión y servicios complementarios. Concilié 45 de ellos con las cifras oficiales: el vertimiento solar y eólico de 2024 difiere solo un 0,15 % del publicado por el Coordinador.</p>
+        <p data-i18n="now.i4.p2">Un servidor Model Context Protocol (MCP) en Google Cloud Run conecta estos datos con el asistente de IA que cada persona ya usa y responde con métricas certificadas que citan su fuente. El equipo lo usa en proyectos de clientes, por ejemplo para calcular el factor de emisión de la red de un parque eólico, y hoy está abierto en una alpha por invitación.</p>
+        <p class="tags"><span>BigQuery</span><span>Cloud Run</span><span>Neo4j</span><span>MCP</span><span>LLM</span><span><a href="https://sen.sherpas.net" target="_blank" rel="noopener noreferrer">sen.sherpas.net</a></span></p></div>
       </details>
       <details>
         <summary><h3 data-i18n="now.i6.h">MRV y renovación del período de acreditación de un parque eólico</h3></summary>
@@ -339,7 +352,7 @@
     <figure class="spec" aria-hidden="true"><div class="gr"><img src="assets/lam/f00-l.webp" width="796" height="1028" alt="" loading="lazy" decoding="async"></div><figcaption data-i18n="bot.s2">Lám. 68</figcaption></figure>
     <header class="sec-head">
       <h2 class="sec-h sec-h--xl" id="resH" data-i18n="res.h">Olas de calor y la red eléctrica de Chile</h2>
-      <p class="lede" data-i18n="res.p">La pregunta detrás de mi tesis, mis papers y la mayoría de mis charlas: qué le pasa a un sistema eléctrico diseñado para un clima cuando el clima cambia.</p>
+      <p class="lede" data-i18n="res.p">Investigo cómo cambiarán las olas de calor en Chile y cómo responde la demanda eléctrica, subestación por subestación.</p>
     </header>
 
     <div class="res-grid">
@@ -355,83 +368,40 @@
           <p data-i18n="res.paper.p">Con un modelo climático regional de 12,5 km, el artículo cuantifica cómo cambian la duración, intensidad y magnitud de las olas de calor en Chile. Las más extremas crecen mucho más que las moderadas, sobre todo en el norte y en el valle central.</p>
           <p class="actions">
             <a class="btn" href="https://doi.org/10.1002/joc.70567" target="_blank" rel="noopener noreferrer"><span data-i18n="res.paper.cta">Leer el artículo</span></a>
-            <button class="link-btn toggle" type="button" data-toggle="paperExt" aria-expanded="false" aria-controls="paperExt"><span data-i18n="res.paper.cta2">Abstract extendido</span></button>
+            <button class="link-btn" type="button" data-open="paper"><span data-i18n="res.paper.cta2">Abstract extendido</span></button>
           </p>
           <p class="doi mono">doi.org/10.1002/joc.70567</p>
         </div>
-        <div class="ext" id="paperExt" hidden>
-          <div class="ext-col">
-            <h4 data-i18n="ext.a.h">Qué hice</h4>
-            <p data-i18n="ext.a.p">Usé el modelo climático regional CNRM-ALADIN (12,5 km de resolución y 91 niveles verticales) para proyectar las olas de calor en Chile durante este siglo, bajo dos escenarios de altas emisiones: SSP5-8.5 como escenario principal y SSP3-7.0 en el material suplementario. Corregí el sesgo de las temperaturas con mapeo cuantílico no sesgado (UQM) contra el producto observacional CR2MET, y analicé además las temporadas cálida y fría en La Serena, Santiago y Concepción.</p>
-            <h4 data-i18n="ext.b.h">Cómo cambia Santiago</h4>
-            <ul>
-              <li data-i18n="ext.b.1">La temporada cálida se extiende desde fines de noviembre hasta comienzos de abril hacia 2080, un aumento de 90 %. El período de olas de calor crece 7,8 días por década y cubriría más de seis meses, mientras la temporada fría tiende a desaparecer.</li>
-              <li data-i18n="ext.b.2">Entre 2050–2080 y 1980–2010 la frecuencia de olas de calor sube 32 %. Las más largas superan los 50 días, son hasta 3 °C más intensas y su magnitud es 120 % mayor.</li>
-              <li data-i18n="ext.b.3">La ola más intensa de cada año sería 18 % más intensa y de 2,8 veces la magnitud. Los eventos que superan el máximo anual histórico ocurrirían de 6 a 8 veces más seguido.</li>
-            </ul>
-          </div>
-          <div class="ext-col">
-            <h4 data-i18n="ext.c.h">El riesgo en todo el país (Figura 10)</h4>
-            <p data-i18n="ext.c.p">Los mapas muestran cuántas veces más frecuente se vuelve el evento típico anual del clima histórico. Duración y magnitud aumentan más que la intensidad. Hay un punto crítico en el valle central, alrededor de 40,5° S y 34,5° S, con riesgo relativo cercano a 10 en intensidad y superior a 17 en magnitud y duración.</p>
-            <ul>
-              <li data-i18n="ext.c.1">Las olas de calor de 10 días o más serían unas 54, 21 y 12 veces más frecuentes en Concepción, Santiago y La Serena.</li>
-              <li data-i18n="ext.c.2">Olas de calor tan severas como las de las temporadas de incendios de 2012, 2016/17 y 2019 serían de 3 a 6 veces más frecuentes.</li>
-            </ul>
-            <h4 data-i18n="ext.d.h">Alcance y límites</h4>
-            <p data-i18n="ext.d.p">Es un solo modelo regional forzado por un solo modelo global, así que no recoge toda la incertidumbre: los resultados sirven como prueba de estrés para escenarios de altas emisiones. Con ambos escenarios, la respuesta es casi idéntica cuando se compara con el calentamiento regional.</p>
-          </div>
-        </div>
       </article>
 
-      <article class="res-explorer">
-        <div class="res-explorer-txt">
+      <ul class="res-list">
+        <li>
+          <p class="meta" data-i18n="res.th.k">Tesis de magíster · defendida en agosto de 2026 · nota 7,0</p>
+          <h3 class="res-title res-title--s" data-i18n="res.th.t">Efectos de las olas de calor en la demanda eléctrica en Chile bajo cambio climático</h3>
+          <p data-i18n="res.th.p">Sensibilidad de la demanda al calor en 397 subestaciones del SEN, con 2.529 modelos aditivos generalizados ajustados en R.</p>
+          <button class="link-btn" type="button" data-open="thesis"><span data-i18n="res.th.cta">Ver método y resultados</span></button>
+        </li>
+        <li>
+          <p class="meta" data-i18n="res.lis.k">Presentación oral · Lisboa, 29 de junio de 2026</p>
+          <h3 class="res-title res-title--s" data-i18n="res.lis.t">Vulnerabilidad de la red chilena a olas de calor a nivel de subestación</h3>
+          <p data-i18n="res.lis.p">Presentado en el 26° IEEE EEEIC & I&CPS Europe, junto a Cristian Martínez-Villalobos y Katerina Goubanova (CEAZA).</p>
+          <button class="link-btn" type="button" data-open="eeeic"><span data-i18n="res.lis.cta">Ver fotos y programa</span></button>
+        </li>
+        <li>
           <p class="meta" data-i18n="res.exp.k">Plataforma interactiva abierta · Data Observatory · 2026</p>
-          <h3 class="res-title" data-i18n="res.exp.t">Explorador de Olas de Calor</h3>
-          <p data-i18n="res.exp.p">Motivada por mi tesis, la beca de Data Observatory y el artículo, esta plataforma abierta muestra comuna por comuna cómo cambian las olas de calor y de frío en Chile continental (1980–2010 frente a 2050–2080, bajo SSP3-7.0 y SSP5-8.5), a partir de las simulaciones CNRM-ALADIN de 12,5 km. La creé y desarrollé junto al equipo de Data Observatory.</p>
-          <p class="actions">
-            <a class="btn" href="https://olasdecalor.dataobservatory.net" target="_blank" rel="noopener noreferrer"><span data-i18n="res.exp.cta">Abrir explorador</span></a>
+          <h3 class="res-title res-title--s" data-i18n="res.exp.t">Explorador de Olas de Calor</h3>
+          <p data-i18n="res.exp.p">Proyecciones de olas de calor y de frío comuna por comuna en Chile continental, que creé y desarrollé junto al equipo de Data Observatory.</p>
+          <p class="res-links">
+            <a class="link-btn" href="https://olasdecalor.dataobservatory.net" target="_blank" rel="noopener noreferrer"><span data-i18n="res.exp.cta">Abrir explorador</span></a>
             <button class="link-btn" type="button" data-open="olasdecalor"><span data-i18n="res.exp.cta2">Ficha y equipo</span></button>
           </p>
-          <p class="doi mono">olasdecalor.dataobservatory.net</p>
-        </div>
-        <figure class="leaf leaf--alt">
-          <a href="https://olasdecalor.dataobservatory.net/explorador" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/olasdecalor-explorer.webp" width="1280" height="800" loading="lazy" alt="Captura del Explorador de Olas de Calor mostrando el mapa comunal de cambio en frecuencia y los indicadores proyectados para la comuna de Santiago.">
-          </a>
-          <figcaption data-i18n="res.exp.fig">Vista del explorador en Santiago: cambio en frecuencia, duración, intensidad, magnitud y período de retorno.</figcaption>
-        </figure>
-      </article>
-
-      <article class="res-lisbon">
-        <figure class="leaf leaf--alt">
-          <img src="assets/images/lisbon-talk.webp" width="1000" height="748" loading="lazy" alt="Presentando en el IEEE EEEIC 2026 en Lisboa, frente a una diapositiva con curvas de respuesta térmica por macrozona.">
-        </figure>
-        <p class="meta" data-i18n="res.lis.k">Presentación oral · Lisboa, 29 de junio de 2026</p>
-        <h3 class="res-title res-title--s" data-i18n="res.lis.t">Vulnerabilidad de la red chilena a olas de calor a nivel de subestación</h3>
-        <p data-i18n="res.lis.p">Presentado en el 26° IEEE EEEIC & I&CPS Europe, junto a Cristian Martínez-Villalobos y Katerina Goubanova (CEAZA).</p>
-        <button class="link-btn" type="button" data-open="eeeic"><span data-i18n="res.lis.cta">Ver fotos y programa</span></button>
-      </article>
-
-      <article class="res-thesis">
-        <p class="meta" data-i18n="res.th.k">Tesis de magíster · defendida en agosto de 2026 · nota 7,0</p>
-        <h3 class="res-title res-title--s" data-i18n="res.th.t">Efectos de las olas de calor en la demanda eléctrica en Chile bajo cambio climático</h3>
-        <p data-i18n="res.th.p">El resultado de la tesis es un mapa de dónde la red es sensible al calor, no un promedio nacional.</p>
-        <p class="actions">
-          <button class="link-btn toggle" type="button" data-toggle="thesisFacts" aria-expanded="false" aria-controls="thesisFacts"><span data-i18n="res.th.cta">Ver método y resultados</span></button>
-          <button class="link-btn" type="button" data-open="thesis"><span data-i18n="res.th.cta2">Financiamiento</span></button>
-        </p>
-        <ul class="facts" id="thesisFacts" hidden>
-          <li data-i18n="res.th.f1">397 subestaciones, proyecciones climáticas horarias a 12,5 km y retiros de energía por barra y cliente entre 2017 y 2025.</li>
-          <li data-i18n="res.th.f2">2.529 modelos aditivos generalizados ajustados en R (mgcv) en el clúster HPC de la facultad.</li>
-          <li data-i18n="res.th.f3">La respuesta térmica de la demanda difiere entre macrozonas y entre clientes regulados y libres.</li>
-          <li data-i18n="res.th.f4">El impacto del cambio climático se concentra en eventos extremos y en el Norte Grande, algo que un agregado nacional no muestra.</li>
-        </ul>
-        <div class="res-calabria">
+        </li>
+        <li>
           <p class="meta" data-i18n="res.cal.k">Ene a mar de 2026 · Italia</p>
-          <h3 class="res-title res-title--xs" data-i18n="res.cal.t">Estadía de investigación en la Universidad de Calabria</h3>
+          <h3 class="res-title res-title--s" data-i18n="res.cal.t">Estadía de investigación en la Universidad de Calabria</h3>
           <button class="link-btn" type="button" data-open="calabria"><span data-i18n="res.cal.cta">Leer más</span></button>
-        </div>
-      </article>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
