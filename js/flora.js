@@ -9,7 +9,7 @@ var lowEnd = !fine || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.de
 // resolución de las láminas: hasta 2x en escritorio y 1x en táctil; la versión grande pesa el doble y en un teléfono no se nota
 var dprCap = Math.min(window.devicePixelRatio || 1, fine ? 2 : 1);
 var doc = document.documentElement;
-var curtains = [], tip = null;
+var curtains = [], tip = null, bajadas = {};
 
 function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function wrap180(a){ return ((a + 180) % 360 + 360) % 360 - 180; }
@@ -40,10 +40,13 @@ function setup(el){
     c.qx = c.groups.map(function(g){ return gsap.quickTo(g, 'x', { duration: 1.4, ease: 'power3.out' }); });
     c.qy = c.groups.map(function(g){ return gsap.quickTo(g, 'y', { duration: 1.4, ease: 'power3.out' }); });
   }
-  c.box.addEventListener('pointerover', function(e){ var it = e.target._it; if (!it) return; wiggle(it.gr); showTip(it.p, e); });
-  c.box.addEventListener('pointermove', moveTip, { passive: true });
-  c.box.addEventListener('pointerout', function(e){ if (e.target._it) hideTip(); });
+  escucha(c.box);
   return c;
+}
+function escucha(box){
+  box.addEventListener('pointerover', function(e){ var it = e.target._it; if (!it) return; wiggle(it.gr); showTip(it.p, e); });
+  box.addEventListener('pointermove', moveTip, { passive: true });
+  box.addEventListener('pointerout', function(e){ if (e.target._it) hideTip(); });
 }
 
 function populate(c, counts){
@@ -67,7 +70,7 @@ function load(c){
     var big = it.h * dprCap > 520 ? '-l' : '-s';
     if (it.src === big) return;
     if (it.src === '-l') return;      // nunca bajar de resolución
-    it.src = big; it.im.src = 'assets/lam/' + it.p[0] + big + '.webp';
+    it.src = big; it.im.src = 'assets/lam/' + it.p[0] + big + '.webp'; bajadas[it.p[0]] = big;
   });
 }
 
@@ -187,23 +190,43 @@ function splitName(){
 var rt, lastW = 0, lastH = 0;
 function all(){ curtains.forEach(build); lastW = innerWidth; lastH = innerHeight; ScrollTrigger.refresh(); }
 
-var dressPair = null;
-function nextPair(){
-  var list = PLANTS.filter(function(p){ return p[4] === 1; });
-  var a = list[Math.floor(Math.random() * list.length)], b;
-  do { b = list[Math.floor(Math.random() * list.length)]; } while (b === a);
-  var suf = fine && dprCap > 1 ? '-l' : '-s';
-  dressPair = [a, b].map(function(p){ var src = 'assets/lam/' + p[0] + suf + '.webp'; new Image().src = src; return src; });
+/* follaje de una lámina interior: las mismas plantas de la apertura, ya abiertas, alrededor de la cartela.
+   Cada ventana tiene su propio arreglo, siempre el mismo (la semilla sale de su nombre). */
+function semilla(s){ var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+function baraja(list, R){ list = list.slice(); for (var i = list.length - 1; i > 0; i--) { var k = Math.floor(R() * (i + 1)), x = list[i]; list[i] = list[k]; list[k] = x; } return list; }
+function orla(box, id, animar){
+  if (!box._oye) { box._oye = true; escucha(box); }
+  box.textContent = '';
+  var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  var hoja = box.closest('.hoja'), cart = hoja.querySelector('.m-cart').getBoundingClientRect(), b = box.getBoundingClientRect();
+  var ax = Math.max(cart.left - b.left, 10), ay = Math.max(cart.top - b.top, 10), ab = Math.max(b.bottom - cart.bottom, 10);
+  var R = rng(semilla(id)), P = 2 * (W + H), chico = W < 600, cx = W / 2, cy = H / 2, grs = [];
+  var paso = chico ? [150, 92, 230] : [230, 128, 300], largo = [3.1, 2.7, 1.9], asoma = [0.46, 0.44, 0.52], tope = chico ? [3, 10, 5] : [12, 26, 10];
+  [0, 1, 2].forEach(function(cls){
+    var lista = baraja(pick(cls, tope[cls]), R), n = Math.round(P / paso[cls]), g = document.createElement('div');
+    g.className = 'pg pg' + cls; box.appendChild(g);
+    for (var i = 0; i < n; i++) {
+      var p = lista[i % lista.length], e = edgeAt((i + [0, 0.5, 0.25][cls] + (R() - 0.5) * 0.5) * P / n, W, H);
+      var aire = e.nx ? ax : (e.ny > 0 ? ay : ab);                       // cuánto papel queda entre el filete y la cartela en ese lado
+      if (aire < 24) { R(); R(); R(); continue; }
+      var d = norm(cx - e.x, cy - e.y), u = norm(e.nx * 0.8 + d[0] * 0.2, e.ny * 0.8 + d[1] * 0.2);
+      var Lp = Math.max(aire, 54) * largo[cls] * (0.86 + R() * 0.34), py = p[3], hT = Lp / (1 - 2 * py), wT = hT * p[1] / p[2], back = Lp * (1 - asoma[cls]);
+      var pl = document.createElement('div'); pl.className = 'pl';
+      var gr = document.createElement('div'); gr.className = 'gr';
+      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.style.width = wT + 'px';
+      im.style.transformOrigin = gr.style.transformOrigin = origin(p);
+      im.src = 'assets/lam/' + p[0] + (bajadas[p[0]] || (hT * dprCap > 520 ? '-l' : '-s')) + '.webp';
+      im._it = { p: p, gr: gr }; gr.appendChild(im); pl.appendChild(gr); g.appendChild(pl); grs.push(gr);
+      gsap.set(pl, { xPercent: -50, yPercent: -(1 - py) * 100, transformOrigin: origin(p), x: e.x - u[0] * back, y: e.y - u[1] * back,
+        rotation: ang(u[0], u[1]) + (R() - 0.5) * 30, scaleX: R() < 0.5 ? -1 : 1 });
+    }
+  });
+  if (animar && !reduce) gsap.from(grs, { yPercent: 58, scale: 0.5, autoAlpha: 0, duration: 1.05, ease: 'expo.out', stagger: { each: 0.011, from: 'random' }, clearProps: 'transform,opacity,visibility' });
 }
 
 window.Botanico = {
-  dress: function(){
-    var l = document.querySelector('.mflora--l'), r = document.querySelector('.mflora--r');
-    if (!l || !r) return;
-    if (!dressPair) nextPair();
-    l.src = dressPair[0]; r.src = dressPair[1];
-    setTimeout(nextPair, 1500);
-  },
+  orla: orla,
+  planta: function(id){ return PLANTS.filter(function(p){ return p[0] === id; })[0]; },
   init: function(){
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
@@ -250,7 +273,6 @@ window.Botanico = {
 
     specimens();
     ornaments();
-    setTimeout(nextPair, 4000);
   }
 };
 function c0qx(){ return curtains.length && curtains[0].qx; }

@@ -1,4 +1,4 @@
-/* Content for the modal drawer + the "Archivo" index, in both languages (first person).
+/* Content for the interior plates (windows) + the "Archivo" index, in both languages (first person).
    Static sections live in index.html (Spanish) and their English strings in I18N_EN below. */
 
 function li(urn){
@@ -21,22 +21,20 @@ var CARD_DATA = {
   /* ---------- Featured (opened from the main sections) ---------- */
   sherpas: {
     es: { tag:'Jul 2025 – presente · remoto', title:'Climate Mitigation & Data Engineer en Sherpas',
-      body:'Sherpas es una consultora de mercados de carbono bajo el Artículo 6 del Acuerdo de París. Fundé su área de datos y construí desde cero SEN Energy Data (sen.sherpas.net), la plataforma en la nube (BigQuery, Cloud Run, Neo4j) con la que el equipo trabaja los datos del Coordinador Eléctrico Nacional y que, mediante un servidor MCP, se conecta con el asistente de IA de cada usuario. Sobre ella corre la metodología de reducción de emisiones para baterías (BESS), que simula el despacho hora a hora del SEN y hoy respalda doce proyectos, cerca de 1,3 GW. En 2026 Sherpas estructuró la primera autorización mundial de un BESS bajo el Artículo 6.2: 228 MW de baterías de litio en Atacama, junto a Colbún y financiados por la Fundación KliK de Suiza.',
+      body:'Sherpas es una consultora de mercados de carbono bajo el Artículo 6 del Acuerdo de París. Fundé su área de datos y construí desde cero SEN Energy Data (sen.sherpas.net), la plataforma en la nube (BigQuery, Cloud Run, Neo4j) con la que el equipo trabaja los datos del Coordinador Eléctrico Nacional y que, mediante un servidor MCP, se conecta con el asistente de IA de cada usuario.\n\nSobre ella corre la metodología de reducción de emisiones para baterías (BESS), que simula el despacho hora a hora del SEN y hoy respalda doce proyectos, cerca de 1,3 GW.\n\nEn 2026 Sherpas estructuró la primera autorización mundial de un BESS bajo el Artículo 6.2: 228 MW de baterías de litio en Atacama, junto a Colbún y financiados por la Fundación KliK de Suiza.',
       links:[
         {label:'sherpas.net', url:'https://www.sherpas.net/'},
         {label:'SEN Energy Data (sen.sherpas.net)', url:'https://sen.sherpas.net'},
         {label:'GitHub de Sherpas', url:'https://github.com/sheraspetitlaurent'},
-        {label:'jorge@sherpas.net', url:'mailto:jorge@sherpas.net'},
         {label:'Hito: primera autorización mundial de un BESS bajo el Art. 6.2', url:'https://www.linkedin.com/posts/sherpas-net_authorisation-switzerland-chile-activity-7447641698295406592-yilI'},
         {label:'Sherpas en 2025: cultura de equipo', url:'https://www.linkedin.com/posts/sherpas-net_celebrating-2025-by-living-up-to-our-name-activity-7414372535972036609-Sfsd'}
       ] },
     en: { tag:'Jul 2025 – present · remote', title:'Climate Mitigation & Data Engineer at Sherpas',
-      body:'Sherpas is a carbon-markets consultancy working under Article 6 of the Paris Agreement. I founded its data area and built SEN Energy Data (sen.sherpas.net) from scratch: the cloud platform (BigQuery, Cloud Run, Neo4j) the team uses to work with data from Chile\'s National Electric Coordinator, which connects to each user\'s own AI assistant through an MCP server. On top of it runs the emission-reduction methodology for battery storage (BESS), which simulates dispatch of the national grid hour by hour and now supports twelve projects, about 1.3 GW. In 2026 Sherpas structured the world\'s first BESS authorization under Article 6.2: 228 MW of lithium-ion batteries in Atacama, with Colbún and financed by Switzerland\'s KliK Foundation.',
+      body:'Sherpas is a carbon-markets consultancy working under Article 6 of the Paris Agreement. I founded its data area and built SEN Energy Data (sen.sherpas.net) from scratch: the cloud platform (BigQuery, Cloud Run, Neo4j) the team uses to work with data from Chile\'s National Electric Coordinator, which connects to each user\'s own AI assistant through an MCP server.\n\nOn top of it runs the emission-reduction methodology for battery storage (BESS), which simulates dispatch of the national grid hour by hour and now supports twelve projects, about 1.3 GW.\n\nIn 2026 Sherpas structured the world\'s first BESS authorization under Article 6.2: 228 MW of lithium-ion batteries in Atacama, with Colbún and financed by Switzerland\'s KliK Foundation.',
       links:[
         {label:'sherpas.net', url:'https://www.sherpas.net/'},
         {label:'SEN Energy Data (sen.sherpas.net)', url:'https://sen.sherpas.net'},
         {label:'Sherpas GitHub', url:'https://github.com/sheraspetitlaurent'},
-        {label:'jorge@sherpas.net', url:'mailto:jorge@sherpas.net'},
         {label:"Milestone: world's first BESS authorization under Art. 6.2", url:'https://www.linkedin.com/posts/sherpas-net_authorisation-switzerland-chile-activity-7447641698295406592-yilI'},
         {label:'Sherpas in 2025: team culture', url:'https://www.linkedin.com/posts/sherpas-net_celebrating-2025-by-living-up-to-our-name-activity-7414372535972036609-Sfsd'}
       ] },
@@ -50,17 +48,17 @@ var CARD_DATA = {
     en: { tag:'Int. Journal of Climatology · 2026', title:'The future of heatwaves in Chile',
       body:'"The future of atmospheric heatwaves in Chile projected by a regional climate model", published in the International Journal of Climatology. I used the CNRM-ALADIN regional climate model (12.5 km) with quantile-mapped temperatures to project heat-wave duration, intensity and magnitude in Chile under two high-emission scenarios. In Santiago, the warm season lengthens by 90 % by 2080; nationwide, the risk of extreme events grows more in duration and magnitude than in intensity, with a hot spot in the central valley.\n\nWhat I did: I used the CNRM-ALADIN model (12.5 km, 91 vertical levels) with SSP5-8.5 as the main scenario and SSP3-7.0 in the supplementary material. I bias-corrected temperatures with unbiased quantile mapping (UQM) against CR2MET and analysed the warm and cold seasons in La Serena, Santiago and Concepción.\n\nSantiago: by 2080 the warm season runs from late November to early April, 90 % longer, and the heat-wave period grows by 7.8 days per decade. Between 2050–2080 and 1980–2010 heat-wave frequency rises 32 %; the longest exceed 50 days, are up to 3 °C more intense and have a magnitude 120 % greater. The most intense heat wave of each year would be 18 % more intense and 2.8 times the magnitude.\n\nNationwide (Figure 10): duration and magnitude rise more than intensity, with a hot spot in the central valley and relative risk above 17 in magnitude and duration. Heat waves of 10 days or more would be about 54, 21 and 12 times more frequent in Concepción, Santiago and La Serena, and heat waves as severe as those of the 2012, 2016/17 and 2019 wildfire seasons 3 to 6 times more frequent.\n\nScope: it is a single regional model driven by a single global model, so the results work as a stress test for high-emission scenarios.',
       links:[{label:'Paper (DOI 10.1002/joc.70567)', url:'https://doi.org/10.1002/joc.70567'},{label:'Heatwave Explorer (olasdecalor.dataobservatory.net)', url:'https://olasdecalor.dataobservatory.net'},{label:'ORCID', url:'https://orcid.org/0009-0006-2945-610X'}] },
-    photos:['/assets/images/paper-fig10.webp','/assets/images/paper-figure.webp']
+    photos:['assets/images/paper-fig10.webp','assets/images/paper-figure.webp']
   },
 
   eeeic: {
     es: { tag:'Lisboa · 29 de junio de 2026', title:'IEEE EEEIC 2026, Lisboa',
       body:'Presenté oralmente y en persona "Substation-Level Heat-Wave Vulnerability of the Chilean Grid Under Global Warming" en el 26° IEEE EEEIC & I&CPS Europe. Es coautoría con Cristian Martínez-Villalobos (UAI) y Katerina Goubanova (CEAZA), en la sesión SS13 sobre gemelos digitales para sistemas eléctricos resilientes. Es el resultado directo de mi tesis de magíster.',
-      links:[{label:'Programa oficial EEEIC 2026 (PDF)', url:'https://www.eeeic.net/EEEIC%20Downloads/EEEIC2026_Program_R1.pdf'}] },
+      links:[{label:'Artículo en IEEE Xplore (DOI)', url:'https://doi.org/10.1109/EEEIC/ICPSEurope69405.2026.11840800'}] },
     en: { tag:'Lisbon · 29 June 2026', title:'IEEE EEEIC 2026, Lisbon',
       body:'I gave an oral, in-person presentation of "Substation-Level Heat-Wave Vulnerability of the Chilean Grid Under Global Warming" at the 26th IEEE EEEIC & I&CPS Europe. It is co-authored with Cristian Martínez-Villalobos (UAI) and Katerina Goubanova (CEAZA), in session SS13 on digital twins for resilient power systems. It is the direct result of my MSc thesis.',
-      links:[{label:'Official EEEIC 2026 program (PDF)', url:'https://www.eeeic.net/EEEIC%20Downloads/EEEIC2026_Program_R1.pdf'}] },
-    photos:['/assets/images/eeeic-photo.webp','/assets/images/lisbon-talk.webp','/assets/images/lisbon-banner.webp','/assets/images/lisbon-group.webp']
+      links:[{label:'Paper on IEEE Xplore (DOI)', url:'https://doi.org/10.1109/EEEIC/ICPSEurope69405.2026.11840800'}] },
+    photos:['assets/images/eeeic-photo.webp','assets/images/lisbon-talk.webp','assets/images/lisbon-banner.webp','assets/images/lisbon-group.webp']
   },
 
   thesis: {
@@ -80,7 +78,7 @@ var CARD_DATA = {
     en: { tag:'Aug–Dec 2026 · Universidad Adolfo Ibáñez', title:'Graduation: three degrees, one thesis and Adolfo Ibáñez Boggiano Award',
       body:'In August 2026 I defended my thesis for the degrees of Civil Engineering in Energy, Civil Industrial Engineering and MSc in Data Science, all with the maximum grade, 7.0. Final grades were 6.40 in Energy Engineering and 6.51 in the MSc. I studied on the Academic Excellence Scholarship (2021–2026) and the Academic Honor Scholarship (2022–2025).\n\nAt the December 2026 graduation ceremony I received the Adolfo Ibáñez Boggiano Award, recognizing academic trajectory and embodying the university\'s values.',
       links:[{label:'LinkedIn post on the ceremony and award', url:LI_CEREMONY}] },
-    photos:['/assets/images/ceremony-award.webp','/assets/images/ceremony-group.webp','/assets/images/defense-family.webp','/assets/images/graduation-photo.webp'],
+    photos:['assets/images/ceremony-award.webp','assets/images/ceremony-group.webp','assets/images/defense-family.webp','assets/images/graduation-photo.webp'],
     embed_html: li('urn:li:ugcPost:7536070027549155328')
   },
 
@@ -191,7 +189,7 @@ var CARD_DATA = {
         {label:'Go to interactive map (/explorador)', url:'https://olasdecalor.dataobservatory.net/explorador'},
         {label:'Methodology and team (/acerca-de)', url:'https://olasdecalor.dataobservatory.net/acerca-de'}
       ] },
-    photos:['/assets/images/olasdecalor-explorer.webp']
+    photos:['assets/images/olasdecalor-explorer.webp']
   },
   premio_aib: { year:'2026', cats:'awards', icon:'graduation', c1:'#1B2A52', c2:'#E8C76B',
     es: { tag:'Dic 2026 · Facultad de Ingeniería y Ciencias UAI', title:'Premio Adolfo Ibáñez Boggiano',
@@ -200,7 +198,7 @@ var CARD_DATA = {
     en: { tag:'Dec 2026 · UAI Faculty of Engineering and Science', title:'Adolfo Ibáñez Boggiano Award',
       body:'Received at the December 2026 graduation ceremony at Universidad Adolfo Ibáñez. The distinction recognizes academic trajectory and embodying the university\'s values.\n\nIt closes a journey that began in 2021 across a dual degree in Civil Engineering in Energy and Civil Industrial Engineering and an MSc in Data Science, combining climate and energy research, teaching and community work.',
       links:[{label:'LinkedIn post', url:LI_CEREMONY}] },
-    photos:['/assets/images/ceremony-award.webp','/assets/images/ceremony-group.webp'],
+    photos:['assets/images/ceremony-award.webp','assets/images/ceremony-group.webp'],
     embed_html: li('urn:li:ugcPost:7536070027549155328')
   },
   calabria: { year:'2026', cats:'research', icon:'calabria', c1:'#3DAA68', c2:'#E2574C',
@@ -214,12 +212,12 @@ var CARD_DATA = {
   },
   conference: { year:'2024–25', cats:'research', icon:'conference', c1:'#E8A23D', c2:'#F2D14B',
     es: { tag:'SICyR · CEES · Congreso de Oceanografía Física', title:'Circuito de congresos',
-      body:'Presentaciones orales en el 2º Simposio Internacional de Clima y Resiliencia, SICyR (nov 2025, "El futuro de las olas de calor en Chile"), y en la 5ª Conferencia de Energía, Eficiencia y Sostenibilidad Ambiental, CEES (nov 2025, "Efectos de las olas de calor en la demanda eléctrica en Chile bajo cambio climático"). Antes, un póster en el 7º Congreso de Oceanografía Física, Meteorología y Clima del Pacífico Sudeste (nov 2024).',
+      body:'',
       links:[] },
     en: { tag:'SICyR · CEES · Physical Oceanography Congress', title:'Conference circuit',
-      body:'Oral presentations at the 2nd International Symposium on Climate and Resilience, SICyR (Nov 2025, "The future of heatwaves in Chile"), and at the 5th Conference on Energy, Efficiency and Environmental Sustainability, CEES (Nov 2025, "Effects of heatwaves on electricity demand in Chile under climate change"). Before that, a poster at the 7th Congress of Physical Oceanography, Meteorology and Climate of the Southeast Pacific (Nov 2024).',
+      body:'',
       links:[] },
-    photos:['/assets/images/conference-photo-1.webp','/assets/images/conference-photo-2.webp'],
+    photos:['assets/images/conference-photo-1.webp','assets/images/conference-photo-2.webp'],
     embed_html: li('urn:li:activity:7263367576288743424')
   },
   ssrn: { year:'2025', cats:'research', icon:'ssrn', c1:'#6E8EA8', c2:'#C7CDD2',
@@ -232,10 +230,10 @@ var CARD_DATA = {
   },
   fellowships: { year:'2022–26', cats:'awards', icon:'hackathon', c1:'#B88E14', c2:'#B3203C',
     es: { tag:'Becas, fondos y premios', title:'Becas y fondos',
-      body:'Premio Adolfo Ibáñez Boggiano a la trayectoria académica y valores universitarios (2026). Beca de movilidad internacional, Universidad de Calabria, Next Generation EU (2026). Beca Tesis de Data Observatory (2025–2026). Fondo de Investigación FEI, UAI, para el proyecto "El futuro de las olas de calor en Chile bajo cambio climático" (2025). Programa de movilidad "La Ruta del Sol", AtaMoSTeC y SERC Chile (2024). Beca completa Santander Open Academy (2023). Premio a uno de los tres mejores proyectos de investigación de pregrado de la UAI y Beca TID (2022). Beca de Excelencia Académica (2021–2026) y Beca de Honor Académico (2022–2025).',
+      body:'',
       links:[] },
     en: { tag:'Fellowships, grants and awards', title:'Fellowships and grants',
-      body:'Adolfo Ibáñez Boggiano Award for academic trajectory and university values (2026). International mobility fellowship, University of Calabria, Next Generation EU (2026). Data Observatory Thesis Grant (2025–2026). FEI Research Grant, UAI, for the project "The future of heatwaves in Chile under climate change" (2025). "La Ruta del Sol" mobility programme, AtaMoSTeC and SERC Chile (2024). Full Santander Open Academy scholarship (2023). Award for one of the top three undergraduate research projects at UAI, and TID Scholarship (2022). Academic Excellence Scholarship (2021–2026) and Academic Honor Scholarship (2022–2025).',
+      body:'',
       links:[] }
   },
   naturecomms: { year:'2025', cats:'research', icon:'naturecomms', c1:'#A41E22', c2:'#6E8EA8',
@@ -261,7 +259,7 @@ var CARD_DATA = {
     en: { tag:'Energy Transition Center · TRL Level Up', title:'Computer vision for PV modules',
       body:'I was a research assistant on a non-invasive inspection project for photovoltaic modules, funded by AtaMoSTeC (CORFO) and SERC Chile. I took part in outdoor daylight photoluminescence campaigns with modules connected to an inverter, and built a Python and OpenCV pipeline for images from an InGaAs SWIR camera: cropping, perspective correction, outlier removal and normalization to compare operating states pixel by pixel. The analysis showed that defects can be detected even under curtailment and low irradiance.',
       links:[] },
-    photos:['/assets/images/pvcv-photo.webp']
+    photos:['assets/images/pvcv-photo.webp']
   },
   atamostec: { year:'2024', cats:'awards research', icon:'atamostec', c1:'#E8A23D', c2:'#F2D14B',
     es: { tag:'AtaMoSTeC · SERC Chile · Nov 2024', title:'Movilidad "La Ruta del Sol"',
@@ -284,7 +282,7 @@ var CARD_DATA = {
         {label:'Santander Chile press release', url:'https://saladecomunicacion.santander.cl/noticias/banca-responsable/detalles/postula-a-los-cursos-gratuitos-para-estudiar-ingles-en-estados-unidos-con-santander-open-academy'},
         {label:'My LinkedIn post', url:'https://es.linkedin.com/posts/jorge-petit-laurent_santanderopenacademy-elp-upenn-activity-7224809785072758785-A3_B'}
       ] },
-    photos:['/assets/images/upenn-photo.webp'],
+    photos:['assets/images/upenn-photo.webp'],
     embed_html: li('urn:li:activity:7232464704755888128')
   },
   hackathon: { year:'2024', cats:'data awards', icon:'hackathon', c1:'#4285F4', c2:'#FBBC05',
@@ -303,7 +301,7 @@ var CARD_DATA = {
     en: { tag:'ACCIONA · January 2024', title:'ACCIONA Academy Program',
       body:'I took part in the 5th edition of ACCIONA\'s Academy Program in Chile, which brought together 22 students for two intensive weeks on renewable energy asset development and sustainability.',
       links:[] },
-    photos:['/assets/images/acciona-photo.webp']
+    photos:['assets/images/acciona-photo.webp']
   },
   tid: { year:'2022–24', cats:'awards research', icon:'tid', c1:'#1B2A52', c2:'#E8C76B',
     es: { tag:'Taller de Investigación Dirigida · UAI', title:'Premio TID y visita a Las Campanas',
@@ -331,7 +329,7 @@ var CARD_DATA = {
     en: { tag:'Data Observatory · Nov 2023', title:'Poster at the 1st Data Science Congress',
       body:'I presented the poster "Análisis de la evolución proyectada de olas de calor en Chile" (analysis of the projected evolution of heat waves in Chile) at the first Data Observatory Data Science Congress.',
       links:[] },
-    photos:['/assets/images/do-congress-photo.webp']
+    photos:['assets/images/do-congress-photo.webp']
   },
   nature: { year:'2023–', cats:'community', icon:'nature', c1:'#3E7C3F', c2:'#7FBF6A',
     es: { tag:'Voluntariado · Vivero Pilmaiquén', title:'Reforestación con bosque nativo y vivero',
@@ -343,10 +341,10 @@ var CARD_DATA = {
   },
   teaching: { year:'2022–26', cats:'community', icon:'teaching', c1:'#3E7C3F', c2:'#7FBF6A',
     es: { tag:'Universidad Adolfo Ibáñez', title:'Docencia y mentoría',
-      body:'Fui ayudante en siete cursos durante tres años (Programación, Cálculo Integral e Introducción a la Ingeniería, entre otros), con más de 300 estudiantes: dirigí tutorías, revisé código y corregí evaluaciones. Desde 2023 doy tutorías académicas, hoy en Mercados de la Energía. También fui parte de Visionarios, una organización estudiantil que dio talleres de liderazgo a escolares del sur de Chile, y enseñé programación a niños de preescolar en Cubo Educativo (2022).',
+      body:'',
       links:[] },
     en: { tag:'Universidad Adolfo Ibáñez', title:'Teaching and mentoring',
-      body:'I was a teaching assistant in seven courses over three years (Programming, Integral Calculus and Introduction to Engineering, among others), with more than 300 students: I led tutorials, reviewed code and graded. Since 2023 I have given academic tutoring, currently in Energy Markets. I was also part of Visionarios, a student organization that ran leadership workshops for school students in southern Chile, and taught programming to preschool children at Cubo Educativo (2022).',
+      body:'',
       links:[] }
   },
   amigo: { year:'2022–', cats:'community', icon:'amigo', c1:'#2FA88A', c2:'#6FA8DC',
@@ -356,7 +354,7 @@ var CARD_DATA = {
     en: { tag:'Tecnológico de Monterrey · AmiGo Abroad', title:'Exchange in Mexico and AmiGo ambassador',
       body:'I did an undergraduate exchange at Tecnológico de Monterrey (2022). That experience led me to become a local ambassador for AmiGo Abroad, running the Viña del Mar and Valparaíso node, and to appear as a guest on their podcast about community ties and social inclusion.',
       links:[] },
-    photos:['/assets/images/amigo-photo.webp']
+    photos:['assets/images/amigo-photo.webp']
   },
   admission: { year:'2021', cats:'community', icon:'graduation', c1:'#2D5FA8', c2:'#6FA8DC',
     es: { tag:'Marzo de 2021 · Campus Viña del Mar', title:'Ingreso a la UAI',
@@ -365,8 +363,124 @@ var CARD_DATA = {
     en: { tag:'March 2021 · Viña del Mar campus', title:'Starting at UAI',
       body:'I entered UAI in 2021 with a 771.7 PSU score, from Colegio San Mateo in Osorno. The "I chose UAI" campaign quoted what I said then: "I chose UAI because I want to create innovations that make the planet greener, smarter, or simply more human."',
       links:[] },
-    photos:['/assets/images/graduation-photo.webp']
+    photos:['assets/images/graduation-photo.webp']
   }
+};
+
+/* ---------- Diagramas de las láminas interiores ----------
+   Un ejemplar del Atlas de Claudio Gay con sus partes rotuladas (lo dibuja laminas.js).
+   planta: archivo de assets/lam. modo: dónde van los rótulos. a: parte que señala cada rótulo, en fracción de la imagen [x, y, xTeléfono, yTeléfono].
+   t: título del diagrama, b: bajada, n: rótulos [título, texto], alt: descripción de la imagen. */
+CARD_DATA.sherpas.lam = { planta:'f21', modo:'lado', a:[[.62,.2,.74,.2],[.5,.52],[.2,.755,.72,.745],[.36,.905,.62,.9]],
+  es:{ t:'82 fuentes del sistema eléctrico, una sola plataforma', b:'La planta se lee desde la raíz: de las fuentes a la respuesta.', alt:'Lámina botánica de una planta con raíces, tallo, hojas y flores amarillas, usada como esquema de la plataforma.',
+    n:[['Respuestas que muestran su fuente','Un servidor MCP en Cloud Run responde desde el asistente de cada persona. Cada cifra llega con su método, su fuente y su cobertura.'],
+       ['Una sola topología física','Unidad, central, barra y subestación. Los nombres que no calzan entre fuentes se concilian con embeddings y LLMs.'],
+       ['45 indicadores conciliados','Contrastados con cifras oficiales. El vertimiento solar y eólico de 2024 difiere solo 0,15 %.'],
+       ['Más de 2.000 millones de registros','De 82 fuentes del Coordinador Eléctrico Nacional, la Comisión Nacional de Energía y la Dirección General de Aguas.']] },
+  en:{ t:'82 power-system data sources, one platform', b:'Read the plant from the roots up: from the sources to the answer.', alt:'Botanical plate of a plant with roots, stem, leaves and yellow flowers, used as a diagram of the platform.',
+    n:[['Answers that show their source','An MCP server on Cloud Run answers inside each person\'s assistant. Every figure carries its method, source and coverage.'],
+       ['One physical topology','Unit, plant, busbar and substation. Names that do not match across sources are reconciled with embeddings and LLMs.'],
+       ['45 reconciled indicators','Checked against official figures. Solar and wind curtailment in 2024 differs by only 0.15%.'],
+       ['Over 2 billion records','From 82 sources of the grid operator (Coordinador Eléctrico Nacional), the National Energy Commission and the water authority.']] } };
+
+/* días de ola de calor en Santiago por temporada, 1980 a 2100: los de la Figura 5b del artículo, iguales día por día a la temperatura máxima original del modelo
+   (un bit por día, del 9 de agosto al 6 de junio). El 1 de enero viene bajo en la fuente, porque es el primer día de cada archivo: se completa si el día antes y el día después son de calor */
+CARD_DATA.paper.lam = { serie: { desde:1980, temporadas:120, dias:302, ini:[105.6,38.0], fin:[214.9,265.6], bits:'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/v8h/g/C/yfGGwAAAAAAAAAAAAAAAOABgAAAAAafk2/tAAPE749/6j//AwMAEOAwBAAAAAAAAAAAAAAAAAAAAAAAQcA/GP/z+D/8//7/7w/f4zkBgAQAAAAAAAAAAAAAAAAAAAAMDzwfACE2sN8B///////7/f//PxAgAAAAAAAAAAAAAAAAAAAAAIBfcGMfEQDnR3/x5/4/5/9/8DvfPwYAAAAAAAAAAAAAAAAAAAAAAIAAAMD9AJief/+D//+/zH/2P/77p8ECAAAAAAAAAAAAAAAAAAAAAAgA4PF8AOD/f+Dbxf9//P///x8AHgAAAAAAAAAAAAAAAAAAAAAQAOAH/t1b9P+n+/v/f//+/+cPDAEAAAAAAAAAAAAAAAADAAAAAECAD346CEL6///z////5d///20ADgAAAAAAAAAAAAAAQAMAAMDHOrob/388n///v/////+//7//Dw6CAQAAAAAAAAAAAAAAAAAAAEAA+PD15gP///93/P/17//zx589ADAAAAAAAAAAAAAAAAAAAwAAgEXC/w3AJHf3X/4//v//j5///4FjAAAAAAAAAAAAAAAAgEAAAHgEhvfn5sP38P9//////3E8fO8HHAAAgAAAAAAAAAAABgAAAAAAAuD//zh2AP/v////x78///f/f0AACgAAIAAAAAAAAAAAAAABAAgAAAC0kRD/AP7///jj////////x/EGCCAAAAAAAAAAQAAAAAAAAACA9wAgAP/kj38e/v///7kf7vmFCQAAAAAAAAAAAAAAAAAAAIAjgIkIZP//gP//+f///f9///O/+CMADgAAAAAAAAAAAAAAAAAAAGAAHPwALHf+///f////v+97/ycAwI8BAAAAAAAAAAAAAAAABEAAgJAvG86B/n88///w////+///5zOhIAAAAAAAAAAAAAAAYAAgAAAAA8H+/3F9/f//f/7D3////+///3c8AMAfAAAAAAAAAAAAAAIAABA+4f9/Ho/3//t//vn//////fAAPEAOHwAAAAAAAAAAAAEAeIAAAAj/l/ff/////f/+/////t//AJDjAAAAAAAAAAAAAAAAACAAcA8w+O9/3h////f//5//f879/wB+DAAAAAAAAAAAAAAAAAAAAAAAwH/CPwR83sH//////P3////8f/J/BADAuAEAAAAAAAAAAAAAABAA0P/nBsD7D/79///v//8gTjsMAIgDAAAAAAAAAAAAAAAAAAAAAAAweJ7//eD/////////////mw/xAQbGBgAAAAAAAABGAEAABvgDAQAAfxt/////////H/+/8/8PACgeAAAAAAAAAAAAAAAA8BgDAJaB//n3P/////////////9/Tv7hfwGaAAUAAAAAAAAAAABAADgH+D98Pv/h1+3//+///////Xv2/x8AAAAAAAAAAAAAAAAAAQAIfIHgXf+fAvjr/////////z/f///78XwAAAAAAAAAAAAgADgBAAAwAAz2//8/5vr////5////P3z/H/9hOgQAAAAAAAAAAAAAAADAAQBAn/3+//P+////////f//O+X9/5ANYkAAAAAAAAAAAACAAAAAAOIrh+I/v++P///////////////3nDwL2AUAAAAAAAAAAAAAAAIAA+Mn/7v/v/f///v///////eH//+Ngj2WADAAAAAAAAAAAAAAAQIABgf88/MP//////////////w9AADAAAAAAAAAAAABAAAIEAMQfBO/3///Y39v///////8//v/f9zkABBzBIAAAAAAAAAAAAAAAAPMAPPv5f/+//f//////////P/8DzBwQeAYAAAAAAAAAwAAAAgBE8P0f//+H+e/3////////j//5AYDxAAAAAAAAAAAAAAAAACAAwMAfeP///7/3///////////5//8CzscBoAAAAAAAAAAAAAAAAgAAOKnx//////7//////////////x9/HEcMAAAAAAAMAAAAAAAAAAAQAADAH//9/////9n/////v//w377xCQEIAgAAAAAAwAAAAMj/CzgAuP//88P////////////+339/o/4DAAAOAAAAAAAA/AAAAAAAfEyQsf//v///////////////9///HAAAAAAAAAAAAAAAQAAAwHBhAMDfH//f/8f///////+f//8PeAAAAAcAAAAAAOAAAACAgAAA+Hj3/v//8///////////7//f5x/g/+89AAAAAMAAAAAAgAMA8AX///75////////////////////Pw/m7QeAAAgAAAAAAPAAAACAeAD65//n/+8////7+v//f///+///H9wDAxQAAAAAAAAAAASAPQAAAASDD//+/v//////8f7/////sP3/hgImAAAAAAAAAAAADwAAAPgB98//////////////////f/7//P9/ABADAAAA' },
+  es:{ t:'En Santiago, la temporada de olas de calor pasaría los seis meses en 2080', b:'Cada barra es una ola de calor: mientras más larga, más días seguidos. En rojo, las de diez días o más.', hoy:'hoy',
+    alt:'Serie de 1980 a 2100 con una barra por cada ola de calor en Santiago. Al comienzo caen entre noviembre y marzo y duran pocos días; hacia 2080 van de septiembre a abril y las de diez días o más llenan casi todo el verano.',
+    n:[['1980: de noviembre a marzo','Menos de cuatro meses.'],['2080: de septiembre a abril','Más de seis meses.']], f:'Modelo climático CNRM-ALADIN, escenario de altas emisiones (SSP5-8.5). Datos de la Figura 5 del artículo.' },
+  en:{ t:'In Santiago, the heatwave season would pass six months by 2080', b:'Each bar is a heatwave: the longer the bar, the more days in a row. In red, those of ten days or more.', hoy:'today',
+    alt:'Series from 1980 to 2100 with one bar for each heatwave in Santiago. At first they fall between November and March and last a few days; by 2080 they run from September to April and those of ten days or more fill most of the summer.',
+    n:[['1980: November to March','Under four months.'],['2080: September to April','Over six months.']], f:'CNRM-ALADIN climate model, high-emission scenario (SSP5-8.5). Data from Figure 5 of the paper.' } };
+
+CARD_DATA.defense.lam = { planta:'f11', modo:'arriba', a:[[.14,.05],[.4,.13],[.86,.04],[.3,.93]],
+  es:{ alt:'Lámina botánica de una planta con tres tallos floridos que salen de una misma raíz.',
+    n:[['Ingeniería Civil en Energía','2021 a 2025, nota final 6,40'],['Ingeniería Civil Industrial','Doble titulación con Energía'],['Magíster en Ciencia de Datos','2025 a 2026, nota final 6,51'],['Una sola tesis para los tres','Defendida en agosto de 2026 con nota 7,0 en las tres carreras']] },
+  en:{ alt:'Botanical plate of a plant with three flowering stems that grow from one root.',
+    n:[['Energy Engineering','2021 to 2025, final grade 6.40'],['Industrial Engineering','Dual degree with Energy'],['MSc in Data Science','2025 to 2026, final grade 6.51'],['One thesis for all three','Defended in August 2026 with a 7.0 for each degree']] } };
+
+CARD_DATA.thesis.lam = { planta:'f25', base:.6, modo:'arriba', a:[[.14,.15],[.38,.28],[.61,.18],[.9,.22],[.512,.78]],
+  es:{ t:'El promedio nacional esconde el efecto', b:'Cada rama es una macrozona, de norte a sur, con las subestaciones que analicé: 397 en total.', alt:'Lámina botánica de una planta con un solo tallo que se abre en cuatro ramas con flores rosadas.',
+    n:[['Norte Grande','60',' subestaciones'],['Norte Chico','31',' subestaciones'],['Centro','255',' subestaciones'],['Sur','51',' subestaciones'],['Todo el país, un solo promedio','Mezcla respuestas distintas y no muestra que el impacto se concentra en el Norte Grande.']] },
+  en:{ t:'The national average hides the effect', b:'Each branch is a macro-zone, from north to south, with the substations I analysed: 397 in all.', alt:'Botanical plate of a plant with a single stem that opens into four branches with pink flowers.',
+    n:[['Norte Grande','60',' substations'],['Norte Chico','31',' substations'],['Central','255',' substations'],['South','51',' substations'],['The whole country, one average','It blends different responses and does not show that the impact concentrates in the Norte Grande.']] } };
+
+CARD_DATA.about.lam = { planta:'f42', base:.69, modo:'arriba', a:[[.15,.1],[.32,.24],[.62,.065],[.88,.19],[.5,.875]],
+  es:{ alt:'Lámina botánica de una planta de bulbo con raíces y varias flores amarillas que salen de él.',
+    n:[['Ingeniería en Energía'],['Ciencia del clima'],['Ciencia de Datos'],['La red eléctrica nacional'],['El campo, cerca de Osorno']] },
+  en:{ alt:'Botanical plate of a bulb plant with roots and several yellow flowers growing from it.',
+    n:[['Energy Engineering'],['Climate science'],['Data Science'],['The national grid'],['The countryside near Osorno']] } };
+
+CARD_DATA.fellowships.lam = { planta:'f20', modo:'ambos', largo:2.5, a:[[.72,.1,.72,.1],[.33,.17,.74,.15],[.75,.31,.75,.23],[.27,.36,.75,.32],[.72,.465,.72,.42],[.25,.55,.7,.475],[.72,.69,.72,.69],[.5,.79,.56,.8,'i'],[.6,.93,.6,.93]],
+  es:{ b:'Se lee desde el tallo: de la primera beca, en 2021, a la última flor, en 2026.', alt:'Lámina botánica de un tallo con flores amarillas a ambos lados, usada como línea de tiempo.',
+    n:[['Premio Adolfo Ibáñez Boggiano, 2026','A la trayectoria académica y valores universitarios.'],
+       ['Universidad de Calabria, 2026','Beca de movilidad internacional, Next Generation EU.'],
+       ['Beca Tesis de Data Observatory','2025 a 2026.'],
+       ['Fondo de Investigación FEI, 2025','UAI, para el proyecto "El futuro de las olas de calor en Chile bajo cambio climático".'],
+       ['La Ruta del Sol, 2024','Programa de movilidad de AtaMoSTeC y SERC Chile.'],
+       ['Santander Open Academy, 2023','Beca completa.'],
+       ['Premio y Beca TID, 2022','Uno de los tres mejores proyectos de investigación de pregrado de la UAI.'],
+       ['Beca de Honor Académico','2022 a 2025.'],
+       ['Beca de Excelencia Académica','2021 a 2026.']] },
+  en:{ b:'Read it from the stem up: from the first scholarship, in 2021, to the last flower, in 2026.', alt:'Botanical plate of a stem with yellow flowers on both sides, used as a timeline.',
+    n:[['Adolfo Ibáñez Boggiano Award, 2026','For academic trajectory and university values.'],
+       ['University of Calabria, 2026','International mobility fellowship, Next Generation EU.'],
+       ['Data Observatory Thesis Grant','2025 to 2026.'],
+       ['FEI Research Grant, 2025','UAI, for the project "The future of heatwaves in Chile under climate change".'],
+       ['La Ruta del Sol, 2024','Mobility programme by AtaMoSTeC and SERC Chile.'],
+       ['Santander Open Academy, 2023','Full scholarship.'],
+       ['TID Award and Scholarship, 2022','One of the top three undergraduate research projects at UAI.'],
+       ['Academic Honor Scholarship','2022 to 2025.'],
+       ['Academic Excellence Scholarship','2021 to 2026.']] } };
+
+CARD_DATA.teaching.lam = { planta:'f34', modo:'ambos', largo:1.15, a:[[.19,.09,.66,.065],[.13,.28,.85,.214],[.58,.07,.735,.223],[.79,.21,.655,.7]],
+  es:{ alt:'Lámina botánica de una planta con cuatro flores rosadas sobre tallos separados.',
+    n:[['Ayudante en siete cursos','Tres años y más de 300 estudiantes, en Programación, Cálculo Integral e Introducción a la Ingeniería, entre otros. Dirigí tutorías, revisé código y corregí evaluaciones.'],
+       ['Tutorías académicas','Desde 2023, hoy en Mercados de la Energía.'],
+       ['Visionarios','Fui parte de esta organización estudiantil, que dio talleres de liderazgo a escolares del sur de Chile.'],
+       ['Cubo Educativo','Enseñé programación a niños de preescolar (2022).']] },
+  en:{ alt:'Botanical plate of a plant with four pink flowers on separate stems.',
+    n:[['Teaching assistant in seven courses','Three years and more than 300 students, in Programming, Integral Calculus and Introduction to Engineering, among others. I led tutorials, reviewed code and graded.'],
+       ['Academic tutoring','Since 2023, currently in Energy Markets.'],
+       ['Visionarios','I was part of this student organization, which ran leadership workshops for school students in southern Chile.'],
+       ['Cubo Educativo','I taught programming to preschool children (2022).']] } };
+
+CARD_DATA.conference.lam = { planta:'f33', modo:'lado', largo:1.25, a:[[.27,.05,.79,.065],[.52,.27,.62,.28],[.42,.52,.6,.56]],
+  es:{ alt:'Lámina botánica de una planta con tres ramilletes de flores que salen de una misma raíz.',
+    n:[['SICyR, noviembre de 2025','2º Simposio Internacional de Clima y Resiliencia. Presentación oral, "El futuro de las olas de calor en Chile".'],
+       ['CEES, noviembre de 2025','5ª Conferencia de Energía, Eficiencia y Sostenibilidad Ambiental. Presentación oral, "Efectos de las olas de calor en la demanda eléctrica en Chile bajo cambio climático".'],
+       ['Oceanografía Física, noviembre de 2024','7º Congreso de Oceanografía Física, Meteorología y Clima del Pacífico Sudeste. Póster.']] },
+  en:{ alt:'Botanical plate of a plant with three clusters of flowers growing from one root.',
+    n:[['SICyR, November 2025','2nd International Symposium on Climate and Resilience. Oral presentation, "The future of heatwaves in Chile".'],
+       ['CEES, November 2025','5th Conference on Energy, Efficiency and Environmental Sustainability. Oral presentation, "Effects of heatwaves on electricity demand in Chile under climate change".'],
+       ['Physical Oceanography, November 2024','7th Congress of Physical Oceanography, Meteorology and Climate of the Southeast Pacific. Poster.']] } };
+
+CARD_DATA.pvcv.lam = { planta:'f19', modo:'lado', a:[[.3,.1,.72,.08],[.6,.29],[.66,.44],[.64,.59],[.43,.78],[.14,.95]],
+  es:{ b:'El procesamiento de cada imagen, desde la base del tallo.', alt:'Lámina botánica de un tallo largo que termina en un ramillete de flores amarillas, usada como esquema del procesamiento.',
+    n:[['Comparación píxel a píxel'],['Normalización'],['Filtrado de valores atípicos'],['Corrección de perspectiva'],['Recorte'],['Imagen de la cámara SWIR']] },
+  en:{ b:'How each image is processed, from the base of the stem.', alt:'Botanical plate of a long stem ending in a cluster of yellow flowers, used as a diagram of the processing steps.',
+    n:[['Pixel-by-pixel comparison'],['Normalization'],['Outlier removal'],['Perspective correction'],['Cropping'],['Image from the SWIR camera']] } };
+
+/* medidas de las fotos de las láminas: reservan su lugar antes de cargar */
+var PHOTO_SIZE = {
+  'acciona-photo.webp':[1000,750],
+  'amigo-photo.webp':[1000,752],
+  'ceremony-award.webp':[1000,1333],
+  'ceremony-group.webp':[1200,674],
+  'conference-photo-1.webp':[1000,1329],
+  'conference-photo-2.webp':[1000,564],
+  'defense-family.webp':[1000,1333],
+  'do-congress-photo.webp':[1000,667],
+  'eeeic-photo.webp':[1000,749],
+  'graduation-photo.webp':[1000,715],
+  'lisbon-banner.webp':[1000,1000],
+  'lisbon-group.webp':[1000,750],
+  'lisbon-talk.webp':[1000,748],
+  'olasdecalor-explorer.webp':[1280,800],
+  'paper-fig10.webp':[1400,1297],
+  'paper-figure.webp':[1000,1033],
+  'pvcv-photo.webp':[1000,751],
+  'upenn-photo.webp':[1000,1333]
 };
 
 var ARCHIVE_ORDER = ['premio_aib','olasdecalor','press_metro','press_uai','press_sur','press_eldia','press_do','calabria','conference','ssrn','fellowships','naturecomms','uaifeature','pvcv','atamostec','upenn','hackathon','acciona','tid','docongress','nature','teaching','amigo','admission'];
@@ -419,7 +533,7 @@ var I18N_EN = {
   "res.lis.k":"Oral presentation · Lisbon, 29 June 2026",
   "res.lis.t":"Substation-level heat-wave vulnerability of the Chilean grid under global warming",
   "res.lis.p":"Presented at the 26th IEEE EEEIC & I&CPS Europe, with Cristian Martínez-Villalobos and Katerina Goubanova (CEAZA).",
-  "res.lis.cta":"See photos and program",
+  "res.lis.cta":"See photos and paper",
   "res.th.k":"MSc thesis · defended August 2026 · grade 7.0",
   "res.th.t":"Effects of heat waves on electricity demand in Chile under climate change",
   "res.th.p":"Heat sensitivity of demand at 397 substations of the Chilean grid, with 2,529 generalized additive models fitted in R.",
@@ -438,7 +552,6 @@ var I18N_EN = {
   "deg.award":"At the December 2026 graduation ceremony I received the Adolfo Ibáñez Boggiano Award, a faculty distinction recognizing academic trajectory and embodying the university's values.",
   "deg.cta":"Photos and details",
   "deg.cap1":"With my thesis advisor and family after the defense.",
-  "deg.cap2":"Graduation ceremony and Adolfo Ibáñez Boggiano Award.",
   "pubs.h":"Publications and talks",
   "pubs.papers":"Papers and platforms",
   "pubs.talks":"Talks and posters",

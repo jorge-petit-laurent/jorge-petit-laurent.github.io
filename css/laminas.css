@@ -1,0 +1,201 @@
+/* ===== Láminas interiores =====
+   Cada ventana es una lámina del mismo atlas que la apertura: hoja de papel, doble filete, pie con autor y número,
+   plantas que nacen del marco y una cartela con el texto. Las que llevan .hoja--ej muestran un ejemplar rotulado. */
+.modal-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(24,34,26,.68);
+  opacity:0;pointer-events:none;transition:opacity .35s ease}
+.modal-overlay.is-open{opacity:1;pointer-events:auto}
+
+/* la hoja: --mg margen del papel, --ax y --ay el aire entre el filete y la cartela, donde crecen las plantas, --pie la línea del pie */
+.hoja{--mg:clamp(10px,1.1vw,15px);--pie:26px;--ax:clamp(56px,8.4vw,112px);--ay:clamp(40px,8vh,78px);
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr);width:min(908px,100%);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);
+  padding:calc(var(--mg) + var(--ay)) calc(var(--mg) + var(--ax)) calc(var(--mg) + var(--pie) + var(--ay));
+  background:var(--paper) url(../assets/lam/grain.webp) 0 0/200px 200px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 44px 90px -26px rgba(0,0,0,.66);
+  transform:translateY(26px) scale(.985);transition:transform .6s var(--ease)}
+.is-open .hoja{transform:none}
+.hoja .plate{inset:calc(var(--mg) + 5px) calc(var(--mg) + 5px) calc(var(--mg) + var(--pie))}
+.hoja .plate-cap{top:calc(100% + 11px)}
+.hoja--ej{--ax:clamp(18px,4.6vw,70px);--ay:clamp(18px,5vh,46px);width:min(1320px,100%)}
+
+/* cartela: la misma de la apertura; el desplazamiento va por dentro del filete */
+.m-cart{position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr);min-height:0;padding:8px;background:var(--card);
+  box-shadow:inset 0 0 0 1px rgba(30,42,33,.5),inset 0 0 0 6px var(--card),inset 0 0 0 6.8px rgba(30,42,33,.26),0 1px 2px rgba(30,42,33,.14),0 24px 50px -22px rgba(30,42,33,.5)}
+.modal-panel{position:relative;outline:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(30,42,33,.32) transparent;
+  padding:clamp(20px,3.2vw,38px) clamp(16px,3.4vw,44px) clamp(20px,3vw,36px);color:var(--ink)}
+/* aviso de que el texto sigue más abajo */
+.m-cart::after{content:"";position:absolute;left:9px;right:9px;bottom:8px;height:54px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(transparent,var(--card) 88%)}
+.m-cart.sigue::after{opacity:1}
+
+/* título, fotos y texto van en un mismo bloque; en una sola columna el diagrama se intercala después del título */
+.m-izq{display:contents}
+.m-head{order:-2}
+.m-lado{order:-1}
+.m-head{text-align:center;width:100%;max-width:46rem;margin:0 auto clamp(18px,2.4vw,28px)}
+.modal-tag{font-family:var(--serif);font-variant:small-caps;letter-spacing:.055em;font-size:1.06rem;line-height:1.3;color:var(--moss);margin-bottom:.34rem}
+.m-head h2{font-family:var(--serif);font-style:italic;font-weight:330;font-size:clamp(1.85rem,3.3vw,2.75rem);line-height:1.07;letter-spacing:-.022em;text-wrap:balance}
+.m-head .orn--s{margin-top:clamp(10px,1.3vw,15px)}
+.m-head .orn--s svg{width:150px}
+
+.modal-close{position:absolute;z-index:6;top:calc(var(--mg) + 5px);right:calc(var(--mg) + 5px);width:44px;height:44px;display:grid;place-items:center;translate:32% -32%;
+  border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px rgba(30,42,33,.55),inset 0 0 0 4px var(--card),inset 0 0 0 4.7px rgba(30,42,33,.26),0 6px 16px -6px rgba(30,42,33,.5);transition:color .2s}
+.modal-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;transition:rotate .5s var(--ease)}
+.modal-close:hover{color:var(--copihue)}
+.modal-close:hover svg{rotate:90deg}
+
+/* texto */
+.m-txt{width:100%;max-width:62ch;margin-inline:auto}
+#modalBody p{color:var(--ink-2);line-height:1.62;text-wrap:pretty}
+#modalBody p+p{margin-top:.85em}
+#modalBody b{font-family:var(--serif);font-style:italic;font-weight:480;font-size:1.1em;color:var(--ink)}
+.modal-links{display:flex;flex-wrap:wrap;gap:9px 24px;margin-top:18px}
+.modal-links:empty{display:none}
+.modal-links a{font-weight:600;font-size:.96rem;line-height:1.35;border-bottom:1.5px solid var(--copihue);padding-bottom:1px;transition:color .2s}
+.modal-links a:hover{color:var(--copihue)}
+/* texto breve: centrado y en romana, como en la cartela del nombre */
+.es-breve .m-txt{max-width:33rem;text-align:center}
+.es-breve #modalBody p{font-family:var(--serif);font-size:1.19rem;line-height:1.48;text-wrap:balance}
+.es-breve .modal-links{justify-content:center}
+
+/* fotos: impresas en su proporción, montadas con filete, en una tira de una misma altura */
+.modal-carousel{--foto:min(40vh,350px);width:100%;min-width:0;margin:0 auto clamp(20px,2.6vw,30px)}
+.modal-carousel-track{position:relative;display:flex;align-items:center;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:7px}
+.modal-carousel-track::-webkit-scrollbar{display:none}
+.modal-carousel-track img{flex:none;width:min(100%,calc(var(--foto)*var(--r,1.333)));height:auto;aspect-ratio:var(--r,1.333);scroll-snap-align:center;background:var(--paper-2);
+  box-shadow:0 0 0 1px rgba(30,42,33,.5),0 0 0 5px var(--card),0 0 0 5.8px rgba(30,42,33,.26)}
+.modal-carousel-track img:first-child{margin-left:auto}
+.modal-carousel-track img:last-child{margin-right:auto}
+.modal-carousel-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.modal-carousel-nav[hidden]{display:none}
+.modal-carousel-arrow{width:40px;height:32px;display:grid;place-items:center;font:400 1.7rem/1 var(--serif);padding-bottom:5px;color:var(--ink-2);transition:color .2s}
+.modal-carousel-arrow:hover{color:var(--copihue)}
+.modal-carousel-dots{display:flex;gap:2px}
+.modal-carousel-dot{width:22px;height:24px;display:grid;place-items:center}
+.modal-carousel-dot::before{content:"";width:15px;height:15px;background:var(--ink-3);-webkit-mask:var(--flowermask) center/contain no-repeat;mask:var(--flowermask) center/contain no-repeat;transform:scale(.5) rotate(-60deg);transition:transform .6s var(--spring),background-color .3s}
+.modal-carousel-dot.is-active::before{background:var(--copihue);transform:none}
+
+.modal-embed{display:grid;gap:20px;justify-items:center;margin-top:clamp(22px,3vw,34px);padding-top:clamp(20px,2.6vw,30px);border-top:1px solid var(--line)}
+.modal-embed[hidden]{display:none}
+.modal-embed iframe{width:100%;max-width:504px;border:0;background:var(--paper-2);box-shadow:0 0 0 1px rgba(30,42,33,.4),0 0 0 5px var(--card),0 0 0 5.8px rgba(30,42,33,.22)}
+
+/* ===== Ejemplar rotulado ===== */
+.fig{margin:0}
+.fig-t{font-family:var(--serif);font-weight:420;font-size:clamp(1.3rem,1.9vw,1.62rem);line-height:1.16;letter-spacing:-.012em;text-wrap:balance}
+.fig-b{margin-top:6px;font-size:.96rem;color:var(--ink-3)}
+.fig-z{position:relative;margin-top:14px}
+.fig-p{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
+.fig-n{margin:0}
+.nota{position:absolute;margin:0}
+.nota dt{width:fit-content;font-family:var(--serif);font-weight:460;font-size:1.17rem;line-height:1.24;letter-spacing:-.006em;color:var(--ink);text-wrap:balance}
+.nota dd{margin:4px 0 0;font-size:.94rem;line-height:1.48;color:var(--ink-2);text-wrap:pretty}
+.sobre dt{text-wrap:balance}
+.guias{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none}
+.guias path{fill:none;stroke:var(--ink);stroke-opacity:.7;stroke-width:1;stroke-dasharray:1}
+.guias circle{fill:var(--copihue);stroke:var(--card);stroke-width:1.5}
+
+/* con texto corrido: título y texto a la izquierda, ejemplar a la derecha, a la vista mientras se lee */
+@media (min-width:1000px){
+  .hoja--ej .modal-panel{--pv:clamp(24px,3.4vh,34px);padding:var(--pv) clamp(28px,2.9vw,44px)}
+  .con-texto{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:clamp(34px,3.7vw,56px);align-items:start}
+  .con-texto>*{grid-column:1/-1;order:0}
+  .con-texto .m-izq{display:block;grid-column:1}
+  .con-texto .m-head{text-align:left;margin:0 0 20px}
+  .con-texto .m-head h2{font-size:clamp(1.75rem,2.35vw,2.2rem);line-height:1.1}
+  .con-texto .m-head .orn--s{margin-left:-20px;justify-content:flex-start}
+  .con-texto .m-txt{max-width:none}
+  .con-texto #modalBody p{font-size:.985rem;line-height:1.58}
+  .con-texto .m-lado{grid-column:2;align-self:stretch}
+  .con-texto .m-fig{position:sticky;top:0}
+  .con-texto>.modal-carousel{--foto:min(46vh,370px);margin:32px 0 0}
+  .en-dos>.modal-carousel{--foto:min(62vh,500px);margin-top:34px}
+  .fotos-al-lado .modal-carousel{margin:2px 0 20px}
+  .fotos-al-lado .modal-carousel-track{flex-direction:column;overflow:visible}
+  .fotos-al-lado .modal-carousel-track img{width:100%}
+  .hoja--foto{--ax:clamp(50px,6.4vw,92px);--ay:clamp(34px,7vh,64px);width:min(1180px,100%)}
+  .hoja--foto .modal-panel{padding:clamp(28px,4.4vh,42px) clamp(30px,3.3vw,46px)}
+  .con-foto{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center}
+  .con-foto .m-lado{align-self:center}
+  .con-foto .modal-carousel{--foto:min(56vh,500px);margin:0}
+  .con-foto:not(.es-breve){align-items:start}
+  .con-foto:not(.es-breve) .m-lado{align-self:stretch}
+  .con-foto:not(.es-breve) .modal-carousel{position:sticky;top:20%}
+  .con-foto.es-breve .m-txt{text-align:left}
+  .con-foto.es-breve #modalBody p{font-size:1.12rem;line-height:1.5;text-wrap:pretty}
+  .con-foto.es-breve .modal-links{justify-content:flex-start}
+  .en-dos .m-txt{max-width:none;margin-top:34px;columns:2;column-gap:clamp(34px,3.7vw,56px)}
+  .en-dos #modalBody p{break-inside:avoid-column}
+  .hoja--ej .modal-embed{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+}
+
+/* ===== Figura de datos ===== */
+.con-texto .m-lado,.en-dos .m-lado{margin-bottom:0}
+.fig-f{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.4;color:var(--ink-3)}
+.en-dos .fig,.modal-panel:not(.con-texto) .fig-b{text-align:center;text-wrap:balance}
+/* la temporada de olas de calor, de 1980 a 2100: trazos de tinta, en rojo las olas largas */
+.serie{position:relative;margin-top:20px;text-align:left}
+.serie svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.serie path{fill:none}
+.s-corta{stroke:var(--ink);stroke-opacity:.42}
+.s-larga{stroke:var(--copihue)}
+.s-borde{stroke:var(--ink);stroke-width:1;stroke-opacity:.62}
+.s-eje{stroke:var(--ink);stroke-width:1;stroke-opacity:.55}
+.s-hoy{stroke:var(--ink);stroke-width:1;stroke-opacity:.5;stroke-dasharray:2 4}
+.s-cota{stroke:var(--ink);stroke-width:1.2}
+.s-halo{stroke:var(--card);stroke-width:5}
+.serie circle{fill:var(--copihue);stroke:var(--card);stroke-width:1.5}
+.serie text{font:400 13px/1 var(--sans);fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.serie .s-t-hoy{fill:var(--ink)}
+.nota--der{text-align:right}
+.nota--der dt{margin-left:auto}
+
+@media (prefers-reduced-motion:no-preference){
+  .crece .fig-p{animation:crece 1.25s cubic-bezier(.3,.1,.2,1) both}
+  .crece .guias path{animation:traza .8s var(--ease) .55s both}
+  .crece .guias circle{transform-box:fill-box;transform-origin:center;animation:brota .5s var(--spring) .95s both}
+  .crece .nota{animation:asoma .6s ease .35s both}
+  .crece .s-olas{animation:recorre 1.9s cubic-bezier(.35,.1,.3,1) both}
+  .crece .s-cota,.crece .serie circle{animation:asoma .5s ease 1.3s both}
+}
+/* con movimiento reducido, styles.css deja una transición mínima en todo; aquí se quita para que las medidas de los rótulos sean las finales */
+@media (prefers-reduced-motion:reduce){.hoja,.hoja *{transition-property:none !important}}
+@keyframes crece{from{clip-path:inset(100% -20% -4% -20%)}to{clip-path:inset(-4% -20% -4% -20%)}}
+@keyframes recorre{from{clip-path:inset(-4px 100% -4px -4px)}to{clip-path:inset(-4px)}}
+@keyframes traza{from{stroke-dashoffset:1}}
+@keyframes brota{from{transform:scale(0)}}
+@keyframes asoma{from{opacity:0}}
+
+@media (max-width:999px){
+  .con-texto .m-lado,.en-dos .m-lado{margin-bottom:28px}
+  .con-foto .m-lado{margin-bottom:0}
+}
+@media (max-width:700px){
+  .modal-overlay{padding:8px}
+  .hoja,.hoja--ej{--mg:7px;--pie:22px;--ax:7px;--ay:0px;max-height:calc(100svh - 16px);padding-top:calc(var(--mg) + 62px);padding-bottom:calc(var(--mg) + var(--pie) + 30px)}
+  .hoja .plate-cap{top:calc(100% + 9px)}
+  .modal-close{translate:0 0;top:calc(var(--mg) + 11px);right:calc(var(--mg) + 11px)}
+  .modal-panel{padding:20px 15px 22px}
+  .es-breve #modalBody p{font-size:1.12rem}
+  .nota dt{font-size:1.04rem;line-height:1.2}
+  .nota dd{font-size:.88rem;line-height:1.4}
+  .sobre dt{font-size:.99rem;letter-spacing:-.012em}
+  .unidad{display:none}
+  .modal-carousel{--foto:240px}
+  .modal-carousel-track{gap:16px}
+}
+@media (max-width:350px){
+  .modal-panel{padding-inline:11px}
+  .sobre dt{font-size:.86rem}
+  .sobre dd{font-size:.8rem}
+}
+
+/* teléfono acostado: menos marco y más texto */
+@media (max-height:520px){
+  .modal-overlay{padding:6px}
+  .hoja,.hoja--ej,.hoja--foto{--mg:6px;--pie:20px;--ax:clamp(40px,6.4vw,76px);--ay:9px;max-height:calc(100svh - 12px);
+    padding-top:calc(var(--mg) + var(--ay) + 5px);padding-bottom:calc(var(--mg) + var(--pie) + var(--ay))}
+  .hoja .plate-cap{top:calc(100% + 7px)}
+  .modal-close{translate:22% -14%;top:calc(var(--mg) + 5px);right:calc(var(--mg) + 5px)}
+  .modal-panel,.hoja--ej .modal-panel,.hoja--foto .modal-panel{padding-block:16px 20px}
+  .m-head{margin-bottom:14px}
+  .m-head .orn--s{margin-top:7px}
+  .modal-carousel{--foto:58vh}
+}

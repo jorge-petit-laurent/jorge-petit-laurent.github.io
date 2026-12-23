@@ -209,50 +209,78 @@
     });
   }
 
-  /* ---------- modal ---------- */
+  /* ---------- láminas interiores (ventanas) ---------- */
   var overlay = document.getElementById('modalOverlay');
-  var panel = overlay.querySelector('.modal-panel');
+  var hoja = document.getElementById('modalHoja');
+  var plantas = document.getElementById('modalPlants');
+  var panel = document.getElementById('modalPanel');
+  var cartela = panel.parentNode;
   var carousel = document.getElementById('modalCarousel');
   var track = document.getElementById('modalCarouselTrack');
+  var nav = document.getElementById('modalCarouselNav');
   var prevBtn = document.getElementById('modalCarouselPrev');
   var nextBtn = document.getElementById('modalCarouselNext');
   var dots = document.getElementById('modalCarouselDots');
   var mTag = document.getElementById('modalTag');
   var mTitle = document.getElementById('modalTitle');
+  var mFig = document.getElementById('modalFig');
+  var mTxt = document.querySelector('.m-txt');
   var mBody = document.getElementById('modalBody');
   var mLinks = document.getElementById('modalLinks');
   var mEmbed = document.getElementById('modalEmbed');
+  var mLam = document.getElementById('modalLam');
   var mClose = document.getElementById('modalClose');
-  var lastFocus = null, currentId = null, lastRendered = null, slideCount = 0;
+  var fondo = document.querySelectorAll('.skip-link, #bar, #main, #contacto');
+  var lastFocus = null, currentId = null, lastRendered = null, slideCount = 0, slide = 0, volviendo = 0;
 
+  // la guirnalda de la apertura también va bajo el título de cada lámina
+  (function(){
+    var g = document.querySelector('.cart--name .orn');
+    if (g) document.querySelector('.m-head').appendChild(g.cloneNode(true)).classList.add('is-in');
+  })();
+
+  // tira de fotos: cada una en su proporción; la elegida queda al centro
   function slideIndex(){
-    var kids = track.children; if (!kids.length) return 0;
-    var best = 0, min = Infinity;
-    for (var i = 0; i < kids.length; i++) { var diff = Math.abs(kids[i].offsetLeft - track.scrollLeft); if (diff < min) { min = diff; best = i; } }
+    var kids = track.children, x = track.scrollLeft, best = 0, min = Infinity;
+    if (!kids.length || x <= 2) return 0;
+    if (x >= track.scrollWidth - track.clientWidth - 2) return slideCount - 1;
+    for (var i = 0; i < kids.length; i++) { var diff = Math.abs(kids[i].offsetLeft + kids[i].offsetWidth / 2 - x - track.clientWidth / 2); if (diff < min) { min = diff; best = i; } }
     return best;
   }
+  function marca(i){ slide = i; Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('is-active', k === i); }); }
   function goTo(i, smooth){
     if (!slideCount) return;
-    var n = ((i % slideCount) + slideCount) % slideCount;
-    track.scrollTo({ left: track.children[n].offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
+    var n = ((i % slideCount) + slideCount) % slideCount, k = track.children[n];
+    marca(n);
+    track.scrollTo({ left: k.offsetLeft - (track.clientWidth - k.offsetWidth) / 2, behavior: smooth === false || reduceMotion ? 'auto' : 'smooth' });
   }
-  prevBtn.addEventListener('click', function(){ goTo(slideIndex() - 1); });
-  nextBtn.addEventListener('click', function(){ goTo(slideIndex() + 1); });
-  track.addEventListener('scroll', function(){
-    var i = slideIndex();
-    Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('is-active', k === i); });
-  });
+  prevBtn.addEventListener('click', function(){ goTo(slide - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(slide + 1); });
+  var quieto; track.addEventListener('scroll', function(){ clearTimeout(quieto); quieto = setTimeout(function(){ marca(slideIndex()); }, 110); }, { passive: true });
+  // flechas y puntos solo cuando hay fotos fuera de la vista
+  function navega(){ nav.hidden = slideCount < 2 || track.scrollWidth <= track.clientWidth + 4; }
+
+  /* número de lámina: el de Gay si hay un ejemplar rotulado; si no, sigue la cuenta de la apertura (I) y el cierre (II) */
+  var ROMANAS = Object.keys(CARD_DATA).filter(function(id){ var l = CARD_DATA[id].lam; return !l || !l.planta; });
+  function romano(n){
+    return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(s, r){ while (n >= r[0]) { s += r[1]; n -= r[0]; } return s; }, '');
+  }
+
+  // comillas de imprenta en los textos de la lámina
+  function imprenta(t){ return (t || '').replace(/(^|[\s(\[])"/g, '$1\u201C').replace(/"/g, '\u201D').replace(/\u201C(\S{1,3}) /g, '\u201C$1\u00A0').replace(/(\w)'/g, '$1\u2019'); }
 
   function renderModal(id){
     var data = CARD_DATA[id]; if (!data) return;
-    var c = data[isEn ? 'en' : 'es'];
+    var lang = isEn ? 'en' : 'es', c = data[lang], lam = data.lam;
     var photos = data.photos || [];
     var same = id === lastRendered;
-    var keep = same && slideCount ? slideIndex() : 0;
+    var keep = same ? slide : 0;
     track.innerHTML = ''; dots.innerHTML = ''; slideCount = photos.length;
     photos.forEach(function(src, i){
       var img = document.createElement('img');
-      img.src = src; img.alt = c.title + (photos.length > 1 ? ' (' + (i + 1) + '/' + photos.length + ')' : ''); img.loading = 'lazy';
+      var m = PHOTO_SIZE[src.split('/').pop()]; if (m) img.style.setProperty('--r', (m[0] / m[1]).toFixed(4));
+      img.src = src; img.alt = c.title + (photos.length > 1 ? ' (' + (i + 1) + '/' + photos.length + ')' : ''); img.decoding = 'async';
+      if (i) img.loading = 'lazy';
       track.appendChild(img);
       if (photos.length > 1) {
         var dot = document.createElement('button');
@@ -263,57 +291,132 @@
       }
     });
     carousel.hidden = !photos.length;
-    prevBtn.hidden = nextBtn.hidden = dots.hidden = photos.length < 2;
-    if (photos.length) goTo(keep, false);
-    lastRendered = id;
 
-    mTag.textContent = c.tag; mTitle.textContent = c.title; mBody.textContent = c.body;
+    mTag.textContent = imprenta(c.tag); mTitle.textContent = imprenta(c.title);
+    mBody.innerHTML = '';
+    imprenta(c.body).split('\n\n').forEach(function(t){
+      if (!t) return;
+      var p = document.createElement('p'), k = /^([^:.,\u201C]{4,32}): /.exec(t);
+      if (k) { var b = document.createElement('b'); b.textContent = k[1] + '.'; p.appendChild(b); p.appendChild(document.createTextNode(' ' + t.slice(k[0].length).replace(/^./, function(x){ return x.toUpperCase(); }))); }
+      else p.textContent = t;
+      mBody.appendChild(p);
+    });
     mLinks.innerHTML = '';
     (c.links || []).forEach(function(l){
       var a = document.createElement('a');
-      a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l.label;
+      a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = imprenta(l.label);
       mLinks.appendChild(a);
     });
     if (data.embed_html) { mEmbed.innerHTML = data.embed_html; mEmbed.hidden = false; }
     else { mEmbed.innerHTML = ''; mEmbed.hidden = true; }
-    panel.scrollTop = 0;
+
+    var texto = !!(c.body || (c.links || []).length), ej = !!lam && !!lam.planta, tira = ej && photos.length > 2, foto = !lam && photos.length > 0;
+    hoja.classList.toggle('hoja--ej', !!lam); hoja.classList.toggle('hoja--foto', foto);
+    panel.classList.toggle('con-texto', foto || (ej && (texto || photos.length > 0)));
+    panel.classList.toggle('con-foto', foto);
+    panel.classList.toggle('fotos-al-lado', ej && photos.length > 0 && !tira);
+    panel.classList.toggle('en-dos', !!lam && !ej);
+    panel.classList.toggle('es-breve', !lam && (c.body || '').length < 480 && (c.body || '').indexOf('\n') < 0);
+    // sin ejemplar, las fotos ocupan su lugar, al lado del texto; con ejemplar acompañan al texto o, si son varias, van en una tira de ancho completo
+    if (foto) mFig.parentNode.insertBefore(carousel, mFig);
+    else if (tira || (lam && !ej)) panel.insertBefore(carousel, mEmbed);
+    else mTxt.parentNode.insertBefore(carousel, mTxt);
+    mFig.hidden = !lam;
+    mFig.innerHTML = '';
+    if (lam) Laminas.pinta(mFig, lam, lang, imprenta);
+    var pl = lam && lam.planta && Botanico.planta(lam.planta);
+    mLam.textContent = (isEn ? 'Pl. ' : 'Lám. ') + (pl ? pl[5] : romano(ROMANAS.indexOf(id) + 3));
+
+    navega(); goTo(keep, false);
+    lastRendered = id;
+    if (!same) panel.scrollTop = 0;
+    sigue();
+  }
+  // difuminado al pie de la cartela mientras quede texto por leer
+  function sigue(){ cartela.classList.toggle('sigue', panel.scrollHeight - panel.scrollTop - panel.clientHeight > 24); }
+  panel.addEventListener('scroll', sigue, { passive: true });
+
+  // si con la lámina abierta se giró el teléfono o cambió el ancho, al cerrar se vuelve a la entrada de donde salió
+  var origen = null, partida = { y: 0, ancho: 0, cambio: false };
+  function vuelve(id){
+    if (!partida.cambio) return;
+    if (window.innerWidth === partida.ancho) { window.scrollTo({ top: partida.y, behavior: 'instant' }); return; }
+    var o = [origen].concat(Array.prototype.slice.call(document.querySelectorAll('[data-open="' + id + '"]')))
+      .filter(function(n){ return n && n.getClientRects().length; })[0];
+    if (o) o.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 
-  function openModal(id){
+  var limpia, ultima;
+  function openModal(id, conAdelante, desde){
     if (!CARD_DATA[id]) return;
-    currentId = id; lastFocus = document.activeElement;
+    var abierta = overlay.classList.contains('is-open');
+    clearTimeout(limpia);
+    currentId = id;
+    if (!abierta) { lastFocus = document.activeElement; partida = { y: window.scrollY, ancho: window.innerWidth, cambio: false }; }
+    if (desde) origen = desde;
     renderModal(id);
-    if (window.Botanico && Botanico.dress) Botanico.dress();
-    overlay.classList.add('is-open');
+    overlay.inert = false; overlay.classList.add('is-open');
     doc.classList.add('modal-open');
     if (window.lenis) window.lenis.stop();
-    mClose.focus();
+    fondo.forEach(function(n){ n.inert = true; });
+    Botanico.orla(plantas, id, true);
+    if (CARD_DATA[id].lam) Laminas.acomoda(true);
+    navega(); sigue(); ultima = medida();
+    panel.focus({ preventScroll: true });                     // así las flechas y la barra espaciadora desplazan el texto
+    // el botón atrás del navegador (o del teléfono) cierra la lámina en vez de salir de la página;
+    // el desplazamiento queda en manos de la página, para no saltar si entretanto se giró el teléfono
+    if (!abierta && conAdelante !== true) try { history.scrollRestoration = 'manual'; history.pushState({ lamina: id }, ''); } catch(e){}
   }
-  function closeModal(){
-    overlay.classList.remove('is-open');
+  function closeModal(desdeAtras){
+    if (!overlay.classList.contains('is-open')) return;
+    overlay.classList.remove('is-open'); overlay.inert = true;
     doc.classList.remove('modal-open');
+    fondo.forEach(function(n){ n.inert = false; });
+    vuelve(currentId);
     if (window.lenis) window.lenis.start();
     currentId = null; lastRendered = null;
     mEmbed.innerHTML = '';
-    if (lastFocus) lastFocus.focus();
+    limpia = setTimeout(function(){ plantas.textContent = mFig.textContent = ''; }, 450);   // sin plantas moviéndose detrás de la página
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    if (desdeAtras !== true && history.state && history.state.lamina) { volviendo++; history.back(); }
   }
+  window.addEventListener('popstate', function(e){
+    var va = e.state && e.state.lamina;
+    if (volviendo) volviendo--;
+    else if (va && CARD_DATA[va]) { openModal(va, true); return; }   // botón adelante
+    else closeModal(true);
+    try { history.scrollRestoration = 'auto'; } catch(x){}
+  });
+  if (history.state && history.state.lamina) history.replaceState(null, '');
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-open]');
-    if (t) { e.preventDefault(); openModal(t.getAttribute('data-open')); }
+    if (t) { e.preventDefault(); openModal(t.getAttribute('data-open'), false, t); }
   });
   mClose.addEventListener('click', closeModal);
   overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', function(e){
     if (!overlay.classList.contains('is-open')) return;
     if (e.key === 'Escape') { closeModal(); return; }
-    if (slideCount > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { goTo(slideIndex() + (e.key === 'ArrowRight' ? 1 : -1)); return; }
+    if (!nav.hidden && !carousel.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { goTo(slide + (e.key === 'ArrowRight' ? 1 : -1)); return; }
     if (e.key === 'Tab') {
-      var f = Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([hidden])')).filter(function(el){ return el.offsetParent !== null; });
+      var f = Array.prototype.slice.call(hoja.querySelectorAll('a[href], button, iframe')).filter(function(el){ return el.offsetParent !== null; });
       if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      var first = f[0], last = f[f.length - 1], ahora = document.activeElement;
+      if (e.shiftKey && (ahora === first || ahora === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && ahora === last) { e.preventDefault(); first.focus(); }
     }
+  });
+  // al girar el teléfono o cambiar el ancho se vuelve a acomodar; si solo aparece o desaparece la barra del navegador, no
+  function medida(){ return window.innerWidth + '|' + getComputedStyle(hoja).maxHeight; }
+  var rm; window.addEventListener('resize', function(){
+    if (!currentId) return;
+    if (window.innerWidth !== partida.ancho) partida.cambio = true;
+    clearTimeout(rm); rm = setTimeout(function(){
+      if (!currentId || medida() === ultima) return;
+      ultima = medida();
+      if (CARD_DATA[currentId].lam) Laminas.acomoda();
+      Botanico.orla(plantas, currentId); navega(); sigue();
+    }, 180);
   });
 
   /* ---------- inline expanders (extended abstract, thesis details) ---------- */
