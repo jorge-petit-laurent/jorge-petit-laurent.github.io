@@ -15,6 +15,7 @@
 .hoja .plate{inset:calc(var(--mg) + 5px) calc(var(--mg) + 5px) calc(var(--mg) + var(--pie))}
 .hoja .plate-cap{top:calc(100% + 11px)}
 .hoja--ej{--ax:clamp(18px,4.6vw,70px);--ay:clamp(18px,5vh,46px);width:min(1320px,100%)}
+@media (min-width:1410px){.hoja--ej{--ax:86px;width:1366px}}   /* con pantalla de sobra, más aire para las flores sin quitarle ancho al texto */
 
 /* cartela: la misma de la apertura; el desplazamiento va por dentro del filete */
 .m-cart{position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr);min-height:0;padding:8px;background:var(--card);

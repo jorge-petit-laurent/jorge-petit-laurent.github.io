@@ -367,6 +367,18 @@ var CARD_DATA = {
   }
 };
 
+/* ---------- Relevancia de cada logro ----------
+   De 1 a 5: decide las flores de su ventana (flora.js). 5: solo las más vistosas y grandes; 4: flores con algo de follaje; 3: mitad y mitad;
+   2: hojas con unas pocas flores sencillas; 1: solo helechos y hojas.
+   La letra es el autor de las láminas: G Gay, P Poeppig, H Hooker. Las ventanas con ejemplar rotulado llevan G, porque el ejemplar es de Gay. */
+var RELEVANCIA = {
+  sherpas:[5,'G'], paper:[5,'P'], thesis:[5,'G'], defense:[5,'G'], premio_aib:[5,'P'],
+  eeeic:[4,'P'], calabria:[4,'P'], olasdecalor:[4,'G'], fellowships:[4,'G'], about:[4,'G'],
+  conference:[3,'G'], ssrn:[3,'H'], naturecomms:[3,'P'], pvcv:[3,'G'], hackathon:[3,'P'], upenn:[3,'H'], tid:[3,'G'], teaching:[3,'G'], press_metro:[3,'G'],
+  press_sur:[2,'H'], press_eldia:[2,'G'], press_do:[2,'P'], press_uai:[2,'H'], uaifeature:[2,'P'], atamostec:[2,'H'], acciona:[2,'G'], docongress:[2,'P'], nature:[2,'H'],
+  amigo:[1,'H'], admission:[1,'H']
+};
+
 /* ---------- Diagramas de las láminas interiores ----------
    Un ejemplar del Atlas de Claudio Gay con sus partes rotuladas (lo dibuja laminas.js).
    planta: archivo de assets/lam. modo: dónde van los rótulos. a: parte que señala cada rótulo, en fracción de la imagen [x, y, xTeléfono, yTeléfono].
@@ -436,12 +448,12 @@ CARD_DATA.fellowships.lam = { planta:'f20', modo:'ambos', largo:2.5, a:[[.72,.1,
 CARD_DATA.teaching.lam = { planta:'f34', modo:'ambos', largo:1.15, a:[[.19,.09,.66,.065],[.13,.28,.85,.214],[.58,.07,.735,.223],[.79,.21,.655,.7]],
   es:{ alt:'Lámina botánica de una planta con cuatro flores rosadas sobre tallos separados.',
     n:[['Ayudante en siete cursos','Tres años y más de 300 estudiantes, en Programación, Cálculo Integral e Introducción a la Ingeniería, entre otros. Dirigí tutorías, revisé código y corregí evaluaciones.'],
-       ['Tutorías académicas','Desde 2023, hoy en Mercados de la Energía.'],
+       ['Tutorías académicas','Tutor de múltiples cursos, como Álgebra, Cálculo y Mercados Energéticos, centrado en dar apoyo personalizado a los alumnos con más dificultades en la materia.'],
        ['Visionarios','Fui parte de esta organización estudiantil, que dio talleres de liderazgo a escolares del sur de Chile.'],
        ['Cubo Educativo','Enseñé programación a niños de preescolar (2022).']] },
   en:{ alt:'Botanical plate of a plant with four pink flowers on separate stems.',
     n:[['Teaching assistant in seven courses','Three years and more than 300 students, in Programming, Integral Calculus and Introduction to Engineering, among others. I led tutorials, reviewed code and graded.'],
-       ['Academic tutoring','Since 2023, currently in Energy Markets.'],
+       ['Academic tutoring','Tutor in several courses, such as Algebra, Calculus and Energy Markets, focused on personalized support for the students who struggled most with the subject.'],
        ['Visionarios','I was part of this student organization, which ran leadership workshops for school students in southern Chile.'],
        ['Cubo Educativo','I taught programming to preschool children (2022).']] } };
 

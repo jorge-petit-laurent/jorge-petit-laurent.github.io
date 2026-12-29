@@ -228,7 +228,7 @@
   var mBody = document.getElementById('modalBody');
   var mLinks = document.getElementById('modalLinks');
   var mEmbed = document.getElementById('modalEmbed');
-  var mLam = document.getElementById('modalLam');
+  var mLam = document.getElementById('modalLam'), mAutor = document.getElementById('modalAutor');
   var mClose = document.getElementById('modalClose');
   var fondo = document.querySelectorAll('.skip-link, #bar, #main, #contacto');
   var lastFocus = null, currentId = null, lastRendered = null, slideCount = 0, slide = 0, volviendo = 0;
@@ -325,6 +325,8 @@
     mFig.innerHTML = '';
     if (lam) Laminas.pinta(mFig, lam, lang, imprenta);
     var pl = lam && lam.planta && Botanico.planta(lam.planta);
+    mAutor.innerHTML = { G: 'Claudio Gay<em>, ' + (isEn ? I18N_EN['bot.atlas'] : 'Atlas de la historia física y política de Chile') + '</em>',
+      P: 'Eduard Poeppig<em>, Nova genera ac species plantarum</em>', H: 'Joseph D. Hooker<em>, Flora Antarctica</em>' }[Botanico.autor(id)];
     mLam.textContent = (isEn ? 'Pl. ' : 'Lám. ') + (pl ? pl[5] : romano(ROMANAS.indexOf(id) + 3));
 
     navega(); goTo(keep, false);

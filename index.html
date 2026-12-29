@@ -277,7 +277,7 @@
 <main id="main">
 
 <!-- ============ TELÓN DE APERTURA ============ -->
-<section class="curtain" id="top" data-curtain="open" aria-label="Presentación">
+<section class="curtain" id="top" data-curtain="open" data-autor="G" aria-label="Presentación">
   <div class="plate" aria-hidden="true">
     <div class="plants"></div>
     <p class="plate-cap"><span class="pc-a">Claudio Gay<em>, <span data-i18n="bot.atlas">Atlas de la historia física y política de Chile</span></em></span><span class="pc-n" data-i18n="bot.plate1">Lám. I</span></p>
@@ -540,10 +540,10 @@
 
 </main>
 
-<section class="curtain curtain--close" id="contacto" data-curtain="close" aria-labelledby="contH">
+<section class="curtain curtain--close" id="contacto" data-curtain="close" data-autor="P" aria-labelledby="contH">
   <div class="plate" aria-hidden="true">
     <div class="plants"></div>
-    <p class="plate-cap"><span class="pc-a">Claudio Gay<em>, <span data-i18n="bot.atlas">Atlas de la historia física y política de Chile</span></em></span><span class="pc-n" data-i18n="bot.plate2">Lám. II</span></p>
+    <p class="plate-cap"><span class="pc-a">Eduard Poeppig<em>, Nova genera ac species plantarum</em></span><span class="pc-n" data-i18n="bot.plate2">Lám. II</span></p>
   </div>
   <div class="panels">
     <div class="panel" id="c-contact"><div class="cart cart--contact">
@@ -567,7 +567,7 @@
   <div class="hoja" id="modalHoja" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="plate" aria-hidden="true">
       <div class="plants" id="modalPlants"></div>
-      <p class="plate-cap"><span class="pc-a">Claudio Gay<em>, <span data-i18n="bot.atlas">Atlas de la historia física y política de Chile</span></em></span><span class="pc-n" id="modalLam"></span></p>
+      <p class="plate-cap"><span class="pc-a" id="modalAutor"></span><span class="pc-n" id="modalLam"></span></p>
     </div>
     <div class="m-cart">
       <div class="modal-panel" id="modalPanel" tabindex="-1" data-lenis-prevent>
@@ -601,6 +601,8 @@
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="js/data.js"></script>
+<script src="js/plantas.js"></script>
+<script src="js/arreglo.js"></script>
 <script src="js/flora.js"></script>
 <script src="js/laminas.js"></script>
 <script src="js/app.js"></script>
